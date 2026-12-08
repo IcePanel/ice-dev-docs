@@ -19,6 +19,8 @@
           "team-create",
           "team-delete",
           "team-update",
+          "user-authorization-grant",
+          "user-authorization-revoke",
           "user-login",
           "user-login-failed",
           "user-logout"
@@ -62,6 +64,7 @@
           "landscape-delete",
           "landscape-duplicate",
           "landscape-export",
+          "landscape-image-import",
           "landscape-import",
           "landscape-update",
           "model-connection-create",
@@ -106,6 +109,8 @@
           "team-create",
           "team-delete",
           "team-update",
+          "user-authorization-grant",
+          "user-authorization-revoke",
           "user-login",
           "user-login-failed",
           "user-logout",
@@ -144,6 +149,7 @@
           "landscape-delete",
           "landscape-duplicate",
           "landscape-export",
+          "landscape-image-import",
           "landscape-import",
           "landscape-update",
           "model-connection-create",
@@ -2974,6 +2980,64 @@
         ],
         "type": "object"
       },
+      "ActionLandscapeImageImportProps": {
+        "properties": {
+          "diagramCount": {
+            "type": "number"
+          },
+          "fileName": {
+            "type": "string"
+          },
+          "mediaType": {
+            "type": "string"
+          },
+          "modelConnectionCount": {
+            "type": "number"
+          },
+          "modelObjectCount": {
+            "type": "number"
+          },
+          "versionId": {
+            "format": "id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "diagramCount",
+          "fileName",
+          "mediaType",
+          "modelConnectionCount",
+          "modelObjectCount",
+          "versionId"
+        ],
+        "type": "object"
+      },
+      "ActionLandscapeImageImport": {
+        "properties": {
+          "context": {
+            "$ref": "#/components/schemas/ActionLandscapeImportContext"
+          },
+          "id": {
+            "type": "string"
+          },
+          "props": {
+            "$ref": "#/components/schemas/ActionLandscapeImageImportProps"
+          },
+          "type": {
+            "enum": [
+              "landscape-image-import"
+            ],
+            "type": "string"
+          }
+        },
+        "required": [
+          "context",
+          "props",
+          "id",
+          "type"
+        ],
+        "type": "object"
+      },
       "ActionLandscape": {
         "oneOf": [
           {
@@ -2996,6 +3060,9 @@
           },
           {
             "$ref": "#/components/schemas/ActionLandscapeImport"
+          },
+          {
+            "$ref": "#/components/schemas/ActionLandscapeImageImport"
           }
         ]
       },
@@ -4422,6 +4489,150 @@
           }
         ]
       },
+      "ActionUserAuthorizationGrantContext": {
+        "properties": {
+          "email": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "targetName": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "email"
+        ],
+        "type": "object"
+      },
+      "ActionUserAuthorizationGrantProps": {
+        "properties": {
+          "relation": {
+            "enum": [
+              "Editor",
+              "Viewer",
+              "Admin",
+              "Member"
+            ],
+            "type": "string"
+          },
+          "targetResource": {
+            "enum": [
+              "Landscape",
+              "Organization"
+            ],
+            "type": "string"
+          },
+          "targetResourceId": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "relation",
+          "targetResource",
+          "targetResourceId"
+        ],
+        "type": "object"
+      },
+      "ActionUserAuthorizationGrant": {
+        "properties": {
+          "context": {
+            "$ref": "#/components/schemas/ActionUserAuthorizationGrantContext"
+          },
+          "id": {
+            "type": "string"
+          },
+          "props": {
+            "$ref": "#/components/schemas/ActionUserAuthorizationGrantProps"
+          },
+          "type": {
+            "enum": [
+              "user-authorization-grant"
+            ],
+            "type": "string"
+          }
+        },
+        "required": [
+          "context",
+          "id",
+          "props",
+          "type"
+        ],
+        "type": "object"
+      },
+      "ActionUserAuthorizationRevokeContext": {
+        "properties": {
+          "email": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "targetName": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "email"
+        ],
+        "type": "object"
+      },
+      "ActionUserAuthorizationRevokeProps": {
+        "properties": {
+          "relation": {
+            "enum": [
+              "Editor",
+              "Viewer",
+              "Admin",
+              "Member"
+            ],
+            "type": "string"
+          },
+          "targetResource": {
+            "enum": [
+              "Landscape",
+              "Organization"
+            ],
+            "type": "string"
+          },
+          "targetResourceId": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "relation",
+          "targetResource",
+          "targetResourceId"
+        ],
+        "type": "object"
+      },
+      "ActionUserAuthorizationRevoke": {
+        "properties": {
+          "context": {
+            "$ref": "#/components/schemas/ActionUserAuthorizationRevokeContext"
+          },
+          "id": {
+            "type": "string"
+          },
+          "props": {
+            "$ref": "#/components/schemas/ActionUserAuthorizationRevokeProps"
+          },
+          "type": {
+            "enum": [
+              "user-authorization-revoke"
+            ],
+            "type": "string"
+          }
+        },
+        "required": [
+          "context",
+          "id",
+          "props",
+          "type"
+        ],
+        "type": "object"
+      },
       "ActionUserLogin": {
         "properties": {
           "id": {
@@ -4497,6 +4708,12 @@
       },
       "ActionUser": {
         "oneOf": [
+          {
+            "$ref": "#/components/schemas/ActionUserAuthorizationGrant"
+          },
+          {
+            "$ref": "#/components/schemas/ActionUserAuthorizationRevoke"
+          },
           {
             "$ref": "#/components/schemas/ActionUserLogin"
           },
@@ -5178,6 +5395,7 @@
           "organization-billing-payment-method-detached",
           "organization-billing-subscription-changed",
           "organization-create",
+          "organization-join-request",
           "organization-updated",
           "organization-user-invite-create",
           "organization-user-invite-used",
@@ -5248,6 +5466,9 @@
       },
       "AutomationTriggerCommentCreate": {
         "properties": {
+          "appUrl": {
+            "type": "string"
+          },
           "commentId": {
             "type": "string"
           },
@@ -5278,6 +5499,9 @@
       },
       "AutomationTriggerCommentReplyCreate": {
         "properties": {
+          "appUrl": {
+            "type": "string"
+          },
           "commentId": {
             "type": "string"
           },
@@ -5312,6 +5536,9 @@
       },
       "AutomationTriggerCommentStatusUpdate": {
         "properties": {
+          "appUrl": {
+            "type": "string"
+          },
           "commentId": {
             "type": "string"
           },
@@ -5527,11 +5754,8 @@
           "amountPaid",
           "collectionMethod",
           "currency",
-          "cycle",
           "invoiceId",
           "organizationId",
-          "plan",
-          "seats",
           "eventId",
           "subtotal",
           "total",
@@ -5872,6 +6096,9 @@
       },
       "AutomationTriggerOrganizationUserInviteCreate": {
         "properties": {
+          "appUrl": {
+            "type": "string"
+          },
           "organizationId": {
             "type": "string"
           },
@@ -5918,6 +6145,33 @@
           "organizationUserInviteId",
           "type",
           "usedByUserId",
+          "userId"
+        ],
+        "type": "object"
+      },
+      "AutomationTriggerOrganizationJoinRequest": {
+        "properties": {
+          "organizationId": {
+            "type": "string"
+          },
+          "requestedAt": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "type": {
+            "enum": [
+              "organization-join-request"
+            ],
+            "type": "string"
+          },
+          "userId": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "organizationId",
+          "requestedAt",
+          "type",
           "userId"
         ],
         "type": "object"
@@ -5983,6 +6237,9 @@
       },
       "AutomationTriggerUserEmailVerification": {
         "properties": {
+          "appUrl": {
+            "type": "string"
+          },
           "emailVerificationToken": {
             "type": "string"
           },
@@ -6011,6 +6268,9 @@
       },
       "AutomationTriggerUserRequestResetPassword": {
         "properties": {
+          "appUrl": {
+            "type": "string"
+          },
           "resetPasswordToken": {
             "type": "string"
           },
@@ -6095,6 +6355,9 @@
           },
           {
             "$ref": "#/components/schemas/AutomationTriggerOrganizationCreate"
+          },
+          {
+            "$ref": "#/components/schemas/AutomationTriggerOrganizationJoinRequest"
           },
           {
             "$ref": "#/components/schemas/AutomationTriggerOrganizationUpdated"
@@ -9721,6 +9984,10 @@
       },
       "DiagramContentGenerate": {
         "properties": {
+          "flowId": {
+            "description": "The flow the user is viewing on the diagram, so requests such as \"add a step to this flow\" change it",
+            "type": "string"
+          },
           "prompt": {
             "description": "Natural language instruction describing the changes to make to the diagram, e.g. \"add a Redis cache between the API and the database\"",
             "maxLength": 20000,
@@ -10271,27 +10538,6 @@
         ],
         "type": "string"
       },
-      "DraftChangeSummary": {
-        "properties": {
-          "createdAt": {
-            "format": "date-time",
-            "type": "string"
-          },
-          "summary": {
-            "type": "string"
-          },
-          "updatedAt": {
-            "format": "date-time",
-            "type": "string"
-          }
-        },
-        "required": [
-          "summary",
-          "createdAt",
-          "updatedAt"
-        ],
-        "type": "object"
-      },
       "DraftFilter": {
         "properties": {
           "name": {
@@ -10316,9 +10562,6 @@
       },
       "DraftPartial": {
         "properties": {
-          "changeSummary": {
-            "$ref": "#/components/schemas/DraftChangeSummary"
-          },
           "commit": {
             "type": "number"
           },
@@ -10339,19 +10582,12 @@
           },
           "status": {
             "$ref": "#/components/schemas/DraftStatus"
-          },
-          "summaryDirtiedAt": {
-            "format": "date-time",
-            "type": "string"
           }
         },
         "type": "object"
       },
       "DraftRequired": {
         "properties": {
-          "changeSummary": {
-            "$ref": "#/components/schemas/DraftChangeSummary"
-          },
           "commit": {
             "type": "number"
           },
@@ -10372,10 +10608,6 @@
           },
           "status": {
             "$ref": "#/components/schemas/DraftStatus"
-          },
-          "summaryDirtiedAt": {
-            "format": "date-time",
-            "type": "string"
           }
         },
         "required": [
@@ -10386,9 +10618,6 @@
       },
       "Draft": {
         "properties": {
-          "changeSummary": {
-            "$ref": "#/components/schemas/DraftChangeSummary"
-          },
           "commit": {
             "type": "number"
           },
@@ -10409,10 +10638,6 @@
           },
           "status": {
             "$ref": "#/components/schemas/DraftStatus"
-          },
-          "summaryDirtiedAt": {
-            "format": "date-time",
-            "type": "string"
           },
           "createdAt": {
             "format": "date-time",
@@ -12537,6 +12762,17 @@
         ],
         "type": "object"
       },
+      "ImageImportErrorCode": {
+        "description": "The `code` of an image import error response",
+        "enum": [
+          "image-import/unsupported-type",
+          "image-import/too-large",
+          "image-import/resolution-too-low",
+          "image-import/conversion-failed",
+          "image-import/landscape-not-empty"
+        ],
+        "type": "string"
+      },
       "LandscapeImportStatus": {
         "enum": [
           "in-progress",
@@ -12622,6 +12858,90 @@
           "id",
           "landscapeId",
           "versionId"
+        ],
+        "type": "object"
+      },
+      "LandscapeImageImport": {
+        "properties": {
+          "base64": {
+            "description": "The image file, base64 encoded. PNG, JPEG, GIF or SVG of at most 10 MB and 50 MP; the format is read from the file itself",
+            "maxLength": 13981016,
+            "type": "string"
+          },
+          "fileName": {
+            "maxLength": 255,
+            "type": "string"
+          },
+          "mediaType": {
+            "description": "The media type the browser reported for the file, recorded on the action",
+            "maxLength": 255,
+            "type": "string"
+          }
+        },
+        "required": [
+          "base64",
+          "fileName",
+          "mediaType"
+        ],
+        "type": "object"
+      },
+      "LandscapeImageImportResult": {
+        "properties": {
+          "created": {
+            "properties": {
+              "diagramIds": {
+                "description": "The diagrams the import created",
+                "items": {
+                  "format": "id",
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              "modelConnectionIds": {
+                "description": "The model connections the import created",
+                "items": {
+                  "format": "id",
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              "modelObjectIds": {
+                "description": "The model objects the import created",
+                "items": {
+                  "format": "id",
+                  "type": "string"
+                },
+                "type": "array"
+              }
+            },
+            "required": [
+              "diagramIds",
+              "modelConnectionIds",
+              "modelObjectIds"
+            ],
+            "type": "object"
+          },
+          "landingDiagram": {
+            "description": "The diagram to open first, by the handle ids the editor routes with",
+            "properties": {
+              "handleId": {
+                "type": "string"
+              },
+              "modelHandleId": {
+                "description": "The handle id of the model object the diagram is in",
+                "type": "string"
+              }
+            },
+            "required": [
+              "handleId",
+              "modelHandleId"
+            ],
+            "type": "object"
+          }
+        },
+        "required": [
+          "created",
+          "landingDiagram"
         ],
         "type": "object"
       },
@@ -14260,10 +14580,15 @@
       },
       "OrganizationUser": {
         "properties": {
+          "billing": {
+            "type": "boolean"
+          },
           "landscapePermissions": {
             "additionalProperties": {
               "type": "boolean"
             },
+            "deprecated": true,
+            "description": "@deprecated Landscape access should be managed from the Users screen in organization settings.",
             "type": "object"
           },
           "permission": {
@@ -14314,16 +14639,16 @@
       "OrganizationAIFeatures": {
         "description": "AI features that are enabled for the organization",
         "properties": {
+          "askAi": {
+            "description": "Whether to enable the Ask AI prompt box for creating and updating objects and connections",
+            "type": "boolean"
+          },
           "generateDetailedDescriptions": {
             "description": "Whether to enable detailed descriptions for objects, connections, and diagrams",
             "type": "boolean"
           },
           "generateDisplayDescriptions": {
             "description": "Whether to enable display descriptions for objects",
-            "type": "boolean"
-          },
-          "generateDraftSummary": {
-            "description": "Whether to enable draft summaries for diagrams",
             "type": "boolean"
           },
           "generateObjectSummary": {
@@ -14333,11 +14658,11 @@
         },
         "type": "object"
       },
-      "OrganizationAiModel": {
+      "OrganizationAiProvider": {
+        "description": "The AI provider that powers AI features, IcePanel picks the model for each feature",
         "enum": [
-          "gpt-5",
-          "gpt-5-mini",
-          "gpt-5-nano"
+          "anthropic",
+          "openai"
         ],
         "type": "string"
       },
@@ -14350,8 +14675,8 @@
             "description": "Whether to enable all AI features for the organization",
             "type": "boolean"
           },
-          "aiModel": {
-            "$ref": "#/components/schemas/OrganizationAiModel"
+          "aiProvider": {
+            "$ref": "#/components/schemas/OrganizationAiProvider"
           },
           "billingCurrency": {
             "$ref": "#/components/schemas/OrganizationBillingCurrency"
@@ -14405,8 +14730,8 @@
             "description": "Whether to enable all AI features for the organization",
             "type": "boolean"
           },
-          "aiModel": {
-            "$ref": "#/components/schemas/OrganizationAiModel"
+          "aiProvider": {
+            "$ref": "#/components/schemas/OrganizationAiProvider"
           },
           "billingCurrency": {
             "$ref": "#/components/schemas/OrganizationBillingCurrency"
@@ -14464,8 +14789,8 @@
             "description": "Whether to enable all AI features for the organization",
             "type": "boolean"
           },
-          "aiModel": {
-            "$ref": "#/components/schemas/OrganizationAiModel"
+          "aiProvider": {
+            "$ref": "#/components/schemas/OrganizationAiProvider"
           },
           "billingCurrency": {
             "$ref": "#/components/schemas/OrganizationBillingCurrency"
@@ -14999,8 +15324,99 @@
         ],
         "type": "object"
       },
+      "OrganizationSuggestion": {
+        "description": "An organization a user can ask to join because one of its admins has the same email domain as them",
+        "properties": {
+          "id": {
+            "format": "id",
+            "type": "string"
+          },
+          "matchedByEmail": {
+            "description": "Email of the admin with the same email domain as the user",
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "plan": {
+            "$ref": "#/components/schemas/OrganizationPlan"
+          },
+          "userCount": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "id",
+          "matchedByEmail",
+          "name",
+          "plan",
+          "userCount"
+        ],
+        "type": "object"
+      },
+      "OrganizationUserInviteStatus": {
+        "enum": [
+          "expired",
+          "none",
+          "pending",
+          "used"
+        ],
+        "type": "string",
+        "x-fern-enum": {
+          "expired": {
+            "description": "The invite has passed its expiry date or was revoked"
+          },
+          "none": {
+            "description": "No invite exists for this id and email"
+          },
+          "pending": {
+            "description": "The invite can still be accepted"
+          },
+          "used": {
+            "description": "The invite has already been accepted"
+          }
+        }
+      },
+      "OrganizationUserInviteBinding": {
+        "properties": {
+          "relation": {
+            "enum": [
+              "Editor",
+              "Viewer"
+            ],
+            "type": "string"
+          },
+          "targetResource": {
+            "enum": [
+              "Landscape"
+            ],
+            "type": "string"
+          },
+          "targetResourceId": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "relation",
+          "targetResource",
+          "targetResourceId"
+        ],
+        "type": "object",
+        "x-fern-audiences": [
+          "internal"
+        ]
+      },
       "OrganizationUserInvitePartial": {
         "properties": {
+          "bindings": {
+            "items": {
+              "$ref": "#/components/schemas/OrganizationUserInviteBinding"
+            },
+            "type": "array",
+            "x-fern-audiences": [
+              "internal"
+            ]
+          },
           "email": {
             "type": "string"
           },
@@ -15012,6 +15428,8 @@
             "additionalProperties": {
               "type": "boolean"
             },
+            "deprecated": true,
+            "description": "@deprecated Landscape access should be managed from the Users screen in organization settings.",
             "type": "object"
           },
           "permission": {
@@ -15022,6 +15440,15 @@
       },
       "OrganizationUserInviteRequired": {
         "properties": {
+          "bindings": {
+            "items": {
+              "$ref": "#/components/schemas/OrganizationUserInviteBinding"
+            },
+            "type": "array",
+            "x-fern-audiences": [
+              "internal"
+            ]
+          },
           "email": {
             "type": "string"
           },
@@ -15033,6 +15460,8 @@
             "additionalProperties": {
               "type": "boolean"
             },
+            "deprecated": true,
+            "description": "@deprecated Landscape access should be managed from the Users screen in organization settings.",
             "type": "object"
           },
           "permission": {
@@ -15059,6 +15488,8 @@
             "additionalProperties": {
               "type": "boolean"
             },
+            "deprecated": true,
+            "description": "@deprecated Landscape access should be managed from the Users screen in organization settings.",
             "type": "object"
           },
           "permission": {
@@ -16287,7 +16718,9 @@
         "enum": [
           "blue",
           "green",
+          "emerald",
           "yellow",
+          "amber",
           "orange",
           "red",
           "beaver",
@@ -18094,6 +18527,10 @@
           "jobRole": {
             "type": "string"
           },
+          "liveCursors": {
+            "description": "Whether the user shares their cursor and sees teammates' cursors on diagrams, on when unset",
+            "type": "boolean"
+          },
           "name": {
             "maxLength": 128,
             "minLength": 1,
@@ -18149,6 +18586,10 @@
           },
           "jobRole": {
             "type": "string"
+          },
+          "liveCursors": {
+            "description": "Whether the user shares their cursor and sees teammates' cursors on diagrams, on when unset",
+            "type": "boolean"
           },
           "name": {
             "maxLength": 128,
@@ -18208,6 +18649,10 @@
           },
           "jobRole": {
             "type": "string"
+          },
+          "liveCursors": {
+            "description": "Whether the user shares their cursor and sees teammates' cursors on diagrams, on when unset",
+            "type": "boolean"
           },
           "name": {
             "maxLength": 128,
@@ -18328,7 +18773,8 @@
       "OAuthScope": {
         "enum": [
           "landscape.read",
-          "landscape.write"
+          "landscape.write",
+          "organization.read"
         ],
         "type": "string"
       },
@@ -18722,14 +19168,81 @@
         ],
         "type": "string"
       },
+      "WebhookEventDeliveryStatus": {
+        "enum": [
+          "delivered",
+          "failed",
+          "pending"
+        ],
+        "type": "string"
+      },
+      "WebhookEventResource": {
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "landscapeId": {
+            "type": "string"
+          },
+          "versionId": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "id"
+        ],
+        "type": "object"
+      },
+      "WebhookEventFilter": {
+        "properties": {
+          "collection": {
+            "$ref": "#/components/schemas/WebhookEventCollection"
+          },
+          "deliveryStatus": {
+            "$ref": "#/components/schemas/WebhookEventDeliveryStatus"
+          },
+          "operation": {
+            "$ref": "#/components/schemas/WebhookEventOperation"
+          },
+          "resourceId": {
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
       "WebhookEvent": {
         "properties": {
+          "after": {
+            "$ref": "#/components/schemas/WebhookEventResource"
+          },
+          "before": {
+            "$ref": "#/components/schemas/WebhookEventResource"
+          },
           "collection": {
             "$ref": "#/components/schemas/WebhookEventCollection"
           },
           "createdAt": {
             "format": "date-time",
             "type": "string"
+          },
+          "deliveryAttempts": {
+            "description": "Number of delivery attempts",
+            "type": "integer"
+          },
+          "deliveryStatus": {
+            "$ref": "#/components/schemas/WebhookEventDeliveryStatus"
+          },
+          "id": {
+            "description": "Matches the X-IcePanel-Idempotency-Key header of each delivery",
+            "type": "string"
+          },
+          "lastAttemptAt": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "lastResponseStatus": {
+            "description": "HTTP status of the last attempt, absent if the request failed",
+            "type": "integer"
           },
           "operation": {
             "$ref": "#/components/schemas/WebhookEventOperation"
@@ -18742,10 +19255,16 @@
           },
           "subscriptionId": {
             "type": "string"
+          },
+          "updatedAt": {
+            "format": "date-time",
+            "type": "string"
           }
         },
         "required": [
+          "id",
           "createdAt",
+          "updatedAt",
           "operation",
           "collection",
           "organizationId",
@@ -18964,6 +19483,15 @@
       },
       "SocketMessages": {
         "properties": {
+          "AdrBroadcast": {
+            "$ref": "#/components/schemas/SocketMessageAdrBroadcast"
+          },
+          "AdrClientSubscribe": {
+            "$ref": "#/components/schemas/SocketMessageAdrClientSubscribe"
+          },
+          "AdrClientUnsubscribe": {
+            "$ref": "#/components/schemas/SocketMessageAdrClientUnsubscribe"
+          },
           "CommentBroadcast": {
             "$ref": "#/components/schemas/SocketMessageCommentBroadcast"
           },
@@ -19017,6 +19545,24 @@
           },
           "DomainClientUnsubscribe": {
             "$ref": "#/components/schemas/SocketMessageDomainClientUnsubscribe"
+          },
+          "DraftBroadcast": {
+            "$ref": "#/components/schemas/SocketMessageDraftBroadcast"
+          },
+          "DraftClientSubscribe": {
+            "$ref": "#/components/schemas/SocketMessageDraftClientSubscribe"
+          },
+          "DraftClientUnsubscribe": {
+            "$ref": "#/components/schemas/SocketMessageDraftClientUnsubscribe"
+          },
+          "DraftTaskBroadcast": {
+            "$ref": "#/components/schemas/SocketMessageDraftTaskBroadcast"
+          },
+          "DraftTaskClientSubscribe": {
+            "$ref": "#/components/schemas/SocketMessageDraftTaskClientSubscribe"
+          },
+          "DraftTaskClientUnsubscribe": {
+            "$ref": "#/components/schemas/SocketMessageDraftTaskClientUnsubscribe"
           },
           "FlowBroadcast": {
             "$ref": "#/components/schemas/SocketMessageFlowBroadcast"
@@ -19074,6 +19620,9 @@
           }
         },
         "required": [
+          "AdrBroadcast",
+          "AdrClientSubscribe",
+          "AdrClientUnsubscribe",
           "CommentBroadcast",
           "CommentClientSubscribe",
           "CommentClientUnsubscribe",
@@ -19092,6 +19641,12 @@
           "DomainBroadcast",
           "DomainClientSubscribe",
           "DomainClientUnsubscribe",
+          "DraftBroadcast",
+          "DraftClientSubscribe",
+          "DraftClientUnsubscribe",
+          "DraftTaskBroadcast",
+          "DraftTaskClientSubscribe",
+          "DraftTaskClientUnsubscribe",
           "FlowBroadcast",
           "FlowClientSubscribe",
           "FlowClientUnsubscribe",
@@ -19115,6 +19670,9 @@
       },
       "SocketMessageType": {
         "enum": [
+          "AdrBroadcast",
+          "AdrClientSubscribe",
+          "AdrClientUnsubscribe",
           "CommentBroadcast",
           "CommentClientSubscribe",
           "CommentClientUnsubscribe",
@@ -19133,6 +19691,12 @@
           "DomainBroadcast",
           "DomainClientSubscribe",
           "DomainClientUnsubscribe",
+          "DraftBroadcast",
+          "DraftClientSubscribe",
+          "DraftClientUnsubscribe",
+          "DraftTaskBroadcast",
+          "DraftTaskClientSubscribe",
+          "DraftTaskClientUnsubscribe",
           "FlowBroadcast",
           "FlowClientSubscribe",
           "FlowClientUnsubscribe",
@@ -23036,6 +23600,221 @@
         ],
         "type": "object"
       },
+      "SocketAdrClientSubscription": {
+        "properties": {
+          "landscapeId": {
+            "format": "id",
+            "type": "string"
+          },
+          "versionId": {
+            "format": "id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "landscapeId",
+          "versionId"
+        ],
+        "type": "object"
+      },
+      "SocketMessageAdrClientSubscribe": {
+        "properties": {
+          "body": {
+            "$ref": "#/components/schemas/SocketAdrClientSubscription"
+          },
+          "reply": {
+            "type": "object"
+          }
+        },
+        "required": [
+          "body",
+          "reply"
+        ],
+        "type": "object"
+      },
+      "SocketMessageAdrClientUnsubscribe": {
+        "properties": {
+          "body": {
+            "$ref": "#/components/schemas/SocketAdrClientSubscription"
+          },
+          "reply": {
+            "type": "object"
+          }
+        },
+        "required": [
+          "body",
+          "reply"
+        ],
+        "type": "object"
+      },
+      "SocketAdrClientEventName": {
+        "enum": [
+          "adr-subscribe",
+          "adr-unsubscribe"
+        ],
+        "type": "string"
+      },
+      "SocketAdrClientEvents": {
+        "properties": {
+          "adr-subscribe": {
+            "properties": {
+              "body": {
+                "$ref": "#/components/schemas/SocketAdrClientSubscription"
+              },
+              "reply": {
+                "type": "object"
+              }
+            },
+            "required": [
+              "body",
+              "reply"
+            ],
+            "type": "object"
+          },
+          "adr-unsubscribe": {
+            "properties": {
+              "body": {
+                "$ref": "#/components/schemas/SocketAdrClientSubscription"
+              },
+              "reply": {
+                "type": "object"
+              }
+            },
+            "required": [
+              "body",
+              "reply"
+            ],
+            "type": "object"
+          }
+        },
+        "required": [
+          "adr-subscribe",
+          "adr-unsubscribe"
+        ],
+        "type": "object"
+      },
+      "SocketMessageAdrBroadcast": {
+        "properties": {
+          "body": {
+            "properties": {
+              "changes": {
+                "items": {
+                  "properties": {
+                    "adr": {
+                      "$ref": "#/components/schemas/ADR"
+                    },
+                    "id": {
+                      "format": "id",
+                      "type": "string"
+                    },
+                    "type": {
+                      "$ref": "#/components/schemas/QueryBroadcastType"
+                    }
+                  },
+                  "required": [
+                    "adr",
+                    "id",
+                    "type"
+                  ],
+                  "type": "object"
+                },
+                "type": "array"
+              },
+              "landscapeId": {
+                "description": "The landscape of the subscription the broadcast belongs to",
+                "format": "id",
+                "type": "string"
+              },
+              "lastBatch": {
+                "type": "boolean"
+              },
+              "versionId": {
+                "description": "The version of the subscription the broadcast belongs to",
+                "format": "id",
+                "type": "string"
+              }
+            },
+            "required": [
+              "changes",
+              "landscapeId",
+              "versionId"
+            ],
+            "type": "object"
+          }
+        },
+        "required": [
+          "body"
+        ],
+        "type": "object"
+      },
+      "SocketAdrServerEventName": {
+        "enum": [
+          "adr-broadcast"
+        ],
+        "type": "string"
+      },
+      "SocketAdrServerEvents": {
+        "properties": {
+          "adr-broadcast": {
+            "properties": {
+              "body": {
+                "properties": {
+                  "changes": {
+                    "items": {
+                      "properties": {
+                        "adr": {
+                          "$ref": "#/components/schemas/ADR"
+                        },
+                        "id": {
+                          "format": "id",
+                          "type": "string"
+                        },
+                        "type": {
+                          "$ref": "#/components/schemas/QueryBroadcastType"
+                        }
+                      },
+                      "required": [
+                        "adr",
+                        "id",
+                        "type"
+                      ],
+                      "type": "object"
+                    },
+                    "type": "array"
+                  },
+                  "landscapeId": {
+                    "description": "The landscape of the subscription the broadcast belongs to",
+                    "format": "id",
+                    "type": "string"
+                  },
+                  "lastBatch": {
+                    "type": "boolean"
+                  },
+                  "versionId": {
+                    "description": "The version of the subscription the broadcast belongs to",
+                    "format": "id",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "changes",
+                  "landscapeId",
+                  "versionId"
+                ],
+                "type": "object"
+              }
+            },
+            "required": [
+              "body"
+            ],
+            "type": "object"
+          }
+        },
+        "required": [
+          "adr-broadcast"
+        ],
+        "type": "object"
+      },
       "SocketCommentClientSubscription": {
         "properties": {
           "landscapeId": {
@@ -23220,12 +23999,24 @@
                 },
                 "type": "array"
               },
+              "landscapeId": {
+                "description": "The landscape of the subscription the broadcast belongs to",
+                "format": "id",
+                "type": "string"
+              },
               "lastBatch": {
                 "type": "boolean"
+              },
+              "versionId": {
+                "description": "The version of the subscription the broadcast belongs to",
+                "format": "id",
+                "type": "string"
               }
             },
             "required": [
-              "changes"
+              "changes",
+              "landscapeId",
+              "versionId"
             ],
             "type": "object"
           }
@@ -23262,12 +24053,24 @@
                 },
                 "type": "array"
               },
+              "landscapeId": {
+                "description": "The landscape of the subscription the broadcast belongs to",
+                "format": "id",
+                "type": "string"
+              },
               "lastBatch": {
                 "type": "boolean"
+              },
+              "versionId": {
+                "description": "The version of the subscription the broadcast belongs to",
+                "format": "id",
+                "type": "string"
               }
             },
             "required": [
-              "changes"
+              "changes",
+              "landscapeId",
+              "versionId"
             ],
             "type": "object"
           }
@@ -23313,12 +24116,24 @@
                     },
                     "type": "array"
                   },
+                  "landscapeId": {
+                    "description": "The landscape of the subscription the broadcast belongs to",
+                    "format": "id",
+                    "type": "string"
+                  },
                   "lastBatch": {
                     "type": "boolean"
+                  },
+                  "versionId": {
+                    "description": "The version of the subscription the broadcast belongs to",
+                    "format": "id",
+                    "type": "string"
                   }
                 },
                 "required": [
-                  "changes"
+                  "changes",
+                  "landscapeId",
+                  "versionId"
                 ],
                 "type": "object"
               }
@@ -23355,12 +24170,24 @@
                     },
                     "type": "array"
                   },
+                  "landscapeId": {
+                    "description": "The landscape of the subscription the broadcast belongs to",
+                    "format": "id",
+                    "type": "string"
+                  },
                   "lastBatch": {
                     "type": "boolean"
+                  },
+                  "versionId": {
+                    "description": "The version of the subscription the broadcast belongs to",
+                    "format": "id",
+                    "type": "string"
                   }
                 },
                 "required": [
-                  "changes"
+                  "changes",
+                  "landscapeId",
+                  "versionId"
                 ],
                 "type": "object"
               }
@@ -23561,12 +24388,24 @@
                 },
                 "type": "array"
               },
+              "landscapeId": {
+                "description": "The landscape of the subscription the broadcast belongs to",
+                "format": "id",
+                "type": "string"
+              },
               "lastBatch": {
                 "type": "boolean"
+              },
+              "versionId": {
+                "description": "The version of the subscription the broadcast belongs to",
+                "format": "id",
+                "type": "string"
               }
             },
             "required": [
-              "changes"
+              "changes",
+              "landscapeId",
+              "versionId"
             ],
             "type": "object"
           }
@@ -23603,12 +24442,24 @@
                 },
                 "type": "array"
               },
+              "landscapeId": {
+                "description": "The landscape of the subscription the broadcast belongs to",
+                "format": "id",
+                "type": "string"
+              },
               "lastBatch": {
                 "type": "boolean"
+              },
+              "versionId": {
+                "description": "The version of the subscription the broadcast belongs to",
+                "format": "id",
+                "type": "string"
               }
             },
             "required": [
-              "changes"
+              "changes",
+              "landscapeId",
+              "versionId"
             ],
             "type": "object"
           }
@@ -23654,12 +24505,24 @@
                     },
                     "type": "array"
                   },
+                  "landscapeId": {
+                    "description": "The landscape of the subscription the broadcast belongs to",
+                    "format": "id",
+                    "type": "string"
+                  },
                   "lastBatch": {
                     "type": "boolean"
+                  },
+                  "versionId": {
+                    "description": "The version of the subscription the broadcast belongs to",
+                    "format": "id",
+                    "type": "string"
                   }
                 },
                 "required": [
-                  "changes"
+                  "changes",
+                  "landscapeId",
+                  "versionId"
                 ],
                 "type": "object"
               }
@@ -23696,12 +24559,24 @@
                     },
                     "type": "array"
                   },
+                  "landscapeId": {
+                    "description": "The landscape of the subscription the broadcast belongs to",
+                    "format": "id",
+                    "type": "string"
+                  },
                   "lastBatch": {
                     "type": "boolean"
+                  },
+                  "versionId": {
+                    "description": "The version of the subscription the broadcast belongs to",
+                    "format": "id",
+                    "type": "string"
                   }
                 },
                 "required": [
-                  "changes"
+                  "changes",
+                  "landscapeId",
+                  "versionId"
                 ],
                 "type": "object"
               }
@@ -24006,12 +24881,24 @@
                 },
                 "type": "array"
               },
+              "landscapeId": {
+                "description": "The landscape of the subscription the broadcast belongs to",
+                "format": "id",
+                "type": "string"
+              },
               "lastBatch": {
                 "type": "boolean"
+              },
+              "versionId": {
+                "description": "The version of the subscription the broadcast belongs to",
+                "format": "id",
+                "type": "string"
               }
             },
             "required": [
-              "changes"
+              "changes",
+              "landscapeId",
+              "versionId"
             ],
             "type": "object"
           }
@@ -24056,12 +24943,24 @@
                     },
                     "type": "array"
                   },
+                  "landscapeId": {
+                    "description": "The landscape of the subscription the broadcast belongs to",
+                    "format": "id",
+                    "type": "string"
+                  },
                   "lastBatch": {
                     "type": "boolean"
+                  },
+                  "versionId": {
+                    "description": "The version of the subscription the broadcast belongs to",
+                    "format": "id",
+                    "type": "string"
                   }
                 },
                 "required": [
-                  "changes"
+                  "changes",
+                  "landscapeId",
+                  "versionId"
                 ],
                 "type": "object"
               }
@@ -24074,6 +24973,395 @@
         },
         "required": [
           "domain-broadcast"
+        ],
+        "type": "object"
+      },
+      "SocketDraftClientSubscription": {
+        "properties": {
+          "landscapeId": {
+            "format": "id",
+            "type": "string"
+          },
+          "versionId": {
+            "format": "id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "landscapeId",
+          "versionId"
+        ],
+        "type": "object"
+      },
+      "SocketMessageDraftClientSubscribe": {
+        "properties": {
+          "body": {
+            "$ref": "#/components/schemas/SocketDraftClientSubscription"
+          },
+          "reply": {
+            "type": "object"
+          }
+        },
+        "required": [
+          "body",
+          "reply"
+        ],
+        "type": "object"
+      },
+      "SocketMessageDraftClientUnsubscribe": {
+        "properties": {
+          "body": {
+            "$ref": "#/components/schemas/SocketDraftClientSubscription"
+          },
+          "reply": {
+            "type": "object"
+          }
+        },
+        "required": [
+          "body",
+          "reply"
+        ],
+        "type": "object"
+      },
+      "SocketMessageDraftTaskClientSubscribe": {
+        "properties": {
+          "body": {
+            "$ref": "#/components/schemas/SocketDraftClientSubscription"
+          },
+          "reply": {
+            "type": "object"
+          }
+        },
+        "required": [
+          "body",
+          "reply"
+        ],
+        "type": "object"
+      },
+      "SocketMessageDraftTaskClientUnsubscribe": {
+        "properties": {
+          "body": {
+            "$ref": "#/components/schemas/SocketDraftClientSubscription"
+          },
+          "reply": {
+            "type": "object"
+          }
+        },
+        "required": [
+          "body",
+          "reply"
+        ],
+        "type": "object"
+      },
+      "SocketDraftClientEventName": {
+        "enum": [
+          "draft-subscribe",
+          "draft-task-subscribe",
+          "draft-task-unsubscribe",
+          "draft-unsubscribe"
+        ],
+        "type": "string"
+      },
+      "SocketDraftClientEvents": {
+        "properties": {
+          "draft-subscribe": {
+            "properties": {
+              "body": {
+                "$ref": "#/components/schemas/SocketDraftClientSubscription"
+              },
+              "reply": {
+                "type": "object"
+              }
+            },
+            "required": [
+              "body",
+              "reply"
+            ],
+            "type": "object"
+          },
+          "draft-unsubscribe": {
+            "properties": {
+              "body": {
+                "$ref": "#/components/schemas/SocketDraftClientSubscription"
+              },
+              "reply": {
+                "type": "object"
+              }
+            },
+            "required": [
+              "body",
+              "reply"
+            ],
+            "type": "object"
+          },
+          "draft-task-subscribe": {
+            "properties": {
+              "body": {
+                "$ref": "#/components/schemas/SocketDraftClientSubscription"
+              },
+              "reply": {
+                "type": "object"
+              }
+            },
+            "required": [
+              "body",
+              "reply"
+            ],
+            "type": "object"
+          },
+          "draft-task-unsubscribe": {
+            "properties": {
+              "body": {
+                "$ref": "#/components/schemas/SocketDraftClientSubscription"
+              },
+              "reply": {
+                "type": "object"
+              }
+            },
+            "required": [
+              "body",
+              "reply"
+            ],
+            "type": "object"
+          }
+        },
+        "required": [
+          "draft-subscribe",
+          "draft-task-subscribe",
+          "draft-task-unsubscribe",
+          "draft-unsubscribe"
+        ],
+        "type": "object"
+      },
+      "SocketMessageDraftBroadcast": {
+        "properties": {
+          "body": {
+            "properties": {
+              "changes": {
+                "items": {
+                  "properties": {
+                    "draft": {
+                      "$ref": "#/components/schemas/Draft"
+                    },
+                    "id": {
+                      "format": "id",
+                      "type": "string"
+                    },
+                    "type": {
+                      "$ref": "#/components/schemas/QueryBroadcastType"
+                    }
+                  },
+                  "required": [
+                    "draft",
+                    "id",
+                    "type"
+                  ],
+                  "type": "object"
+                },
+                "type": "array"
+              },
+              "landscapeId": {
+                "description": "The landscape of the subscription the broadcast belongs to",
+                "format": "id",
+                "type": "string"
+              },
+              "lastBatch": {
+                "type": "boolean"
+              },
+              "versionId": {
+                "description": "The version of the subscription the broadcast belongs to",
+                "format": "id",
+                "type": "string"
+              }
+            },
+            "required": [
+              "changes",
+              "landscapeId",
+              "versionId"
+            ],
+            "type": "object"
+          }
+        },
+        "required": [
+          "body"
+        ],
+        "type": "object"
+      },
+      "SocketMessageDraftTaskBroadcast": {
+        "properties": {
+          "body": {
+            "properties": {
+              "changes": {
+                "items": {
+                  "properties": {
+                    "draftTask": {
+                      "$ref": "#/components/schemas/DraftTaskJson"
+                    },
+                    "id": {
+                      "format": "id",
+                      "type": "string"
+                    },
+                    "type": {
+                      "$ref": "#/components/schemas/QueryBroadcastType"
+                    }
+                  },
+                  "required": [
+                    "draftTask",
+                    "id",
+                    "type"
+                  ],
+                  "type": "object"
+                },
+                "type": "array"
+              },
+              "landscapeId": {
+                "description": "The landscape of the subscription the broadcast belongs to",
+                "format": "id",
+                "type": "string"
+              },
+              "lastBatch": {
+                "type": "boolean"
+              },
+              "versionId": {
+                "description": "The version of the subscription the broadcast belongs to",
+                "format": "id",
+                "type": "string"
+              }
+            },
+            "required": [
+              "changes",
+              "landscapeId",
+              "versionId"
+            ],
+            "type": "object"
+          }
+        },
+        "required": [
+          "body"
+        ],
+        "type": "object"
+      },
+      "SocketDraftServerEventName": {
+        "enum": [
+          "draft-broadcast",
+          "draft-task-broadcast"
+        ],
+        "type": "string"
+      },
+      "SocketDraftServerEvents": {
+        "properties": {
+          "draft-broadcast": {
+            "properties": {
+              "body": {
+                "properties": {
+                  "changes": {
+                    "items": {
+                      "properties": {
+                        "draft": {
+                          "$ref": "#/components/schemas/Draft"
+                        },
+                        "id": {
+                          "format": "id",
+                          "type": "string"
+                        },
+                        "type": {
+                          "$ref": "#/components/schemas/QueryBroadcastType"
+                        }
+                      },
+                      "required": [
+                        "draft",
+                        "id",
+                        "type"
+                      ],
+                      "type": "object"
+                    },
+                    "type": "array"
+                  },
+                  "landscapeId": {
+                    "description": "The landscape of the subscription the broadcast belongs to",
+                    "format": "id",
+                    "type": "string"
+                  },
+                  "lastBatch": {
+                    "type": "boolean"
+                  },
+                  "versionId": {
+                    "description": "The version of the subscription the broadcast belongs to",
+                    "format": "id",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "changes",
+                  "landscapeId",
+                  "versionId"
+                ],
+                "type": "object"
+              }
+            },
+            "required": [
+              "body"
+            ],
+            "type": "object"
+          },
+          "draft-task-broadcast": {
+            "properties": {
+              "body": {
+                "properties": {
+                  "changes": {
+                    "items": {
+                      "properties": {
+                        "draftTask": {
+                          "$ref": "#/components/schemas/DraftTaskJson"
+                        },
+                        "id": {
+                          "format": "id",
+                          "type": "string"
+                        },
+                        "type": {
+                          "$ref": "#/components/schemas/QueryBroadcastType"
+                        }
+                      },
+                      "required": [
+                        "draftTask",
+                        "id",
+                        "type"
+                      ],
+                      "type": "object"
+                    },
+                    "type": "array"
+                  },
+                  "landscapeId": {
+                    "description": "The landscape of the subscription the broadcast belongs to",
+                    "format": "id",
+                    "type": "string"
+                  },
+                  "lastBatch": {
+                    "type": "boolean"
+                  },
+                  "versionId": {
+                    "description": "The version of the subscription the broadcast belongs to",
+                    "format": "id",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "changes",
+                  "landscapeId",
+                  "versionId"
+                ],
+                "type": "object"
+              }
+            },
+            "required": [
+              "body"
+            ],
+            "type": "object"
+          }
+        },
+        "required": [
+          "draft-broadcast",
+          "draft-task-broadcast"
         ],
         "type": "object"
       },
@@ -24283,12 +25571,24 @@
                 },
                 "type": "array"
               },
+              "landscapeId": {
+                "description": "The landscape of the subscription the broadcast belongs to",
+                "format": "id",
+                "type": "string"
+              },
               "lastBatch": {
                 "type": "boolean"
+              },
+              "versionId": {
+                "description": "The version of the subscription the broadcast belongs to",
+                "format": "id",
+                "type": "string"
               }
             },
             "required": [
-              "changes"
+              "changes",
+              "landscapeId",
+              "versionId"
             ],
             "type": "object"
           }
@@ -24362,12 +25662,24 @@
                     },
                     "type": "array"
                   },
+                  "landscapeId": {
+                    "description": "The landscape of the subscription the broadcast belongs to",
+                    "format": "id",
+                    "type": "string"
+                  },
                   "lastBatch": {
                     "type": "boolean"
+                  },
+                  "versionId": {
+                    "description": "The version of the subscription the broadcast belongs to",
+                    "format": "id",
+                    "type": "string"
                   }
                 },
                 "required": [
-                  "changes"
+                  "changes",
+                  "landscapeId",
+                  "versionId"
                 ],
                 "type": "object"
               }
@@ -24596,12 +25908,24 @@
                 },
                 "type": "array"
               },
+              "landscapeId": {
+                "description": "The landscape of the subscription the broadcast belongs to",
+                "format": "id",
+                "type": "string"
+              },
               "lastBatch": {
                 "type": "boolean"
+              },
+              "versionId": {
+                "description": "The version of the subscription the broadcast belongs to",
+                "format": "id",
+                "type": "string"
               }
             },
             "required": [
-              "changes"
+              "changes",
+              "landscapeId",
+              "versionId"
             ],
             "type": "object"
           }
@@ -24638,12 +25962,24 @@
                 },
                 "type": "array"
               },
+              "landscapeId": {
+                "description": "The landscape of the subscription the broadcast belongs to",
+                "format": "id",
+                "type": "string"
+              },
               "lastBatch": {
                 "type": "boolean"
+              },
+              "versionId": {
+                "description": "The version of the subscription the broadcast belongs to",
+                "format": "id",
+                "type": "string"
               }
             },
             "required": [
-              "changes"
+              "changes",
+              "landscapeId",
+              "versionId"
             ],
             "type": "object"
           }
@@ -24689,12 +26025,24 @@
                     },
                     "type": "array"
                   },
+                  "landscapeId": {
+                    "description": "The landscape of the subscription the broadcast belongs to",
+                    "format": "id",
+                    "type": "string"
+                  },
                   "lastBatch": {
                     "type": "boolean"
+                  },
+                  "versionId": {
+                    "description": "The version of the subscription the broadcast belongs to",
+                    "format": "id",
+                    "type": "string"
                   }
                 },
                 "required": [
-                  "changes"
+                  "changes",
+                  "landscapeId",
+                  "versionId"
                 ],
                 "type": "object"
               }
@@ -24731,12 +26079,24 @@
                     },
                     "type": "array"
                   },
+                  "landscapeId": {
+                    "description": "The landscape of the subscription the broadcast belongs to",
+                    "format": "id",
+                    "type": "string"
+                  },
                   "lastBatch": {
                     "type": "boolean"
+                  },
+                  "versionId": {
+                    "description": "The version of the subscription the broadcast belongs to",
+                    "format": "id",
+                    "type": "string"
                   }
                 },
                 "required": [
-                  "changes"
+                  "changes",
+                  "landscapeId",
+                  "versionId"
                 ],
                 "type": "object"
               }
@@ -24937,12 +26297,24 @@
                 },
                 "type": "array"
               },
+              "landscapeId": {
+                "description": "The landscape of the subscription the broadcast belongs to",
+                "format": "id",
+                "type": "string"
+              },
               "lastBatch": {
                 "type": "boolean"
+              },
+              "versionId": {
+                "description": "The version of the subscription the broadcast belongs to",
+                "format": "id",
+                "type": "string"
               }
             },
             "required": [
-              "changes"
+              "changes",
+              "landscapeId",
+              "versionId"
             ],
             "type": "object"
           }
@@ -24979,12 +26351,24 @@
                 },
                 "type": "array"
               },
+              "landscapeId": {
+                "description": "The landscape of the subscription the broadcast belongs to",
+                "format": "id",
+                "type": "string"
+              },
               "lastBatch": {
                 "type": "boolean"
+              },
+              "versionId": {
+                "description": "The version of the subscription the broadcast belongs to",
+                "format": "id",
+                "type": "string"
               }
             },
             "required": [
-              "changes"
+              "changes",
+              "landscapeId",
+              "versionId"
             ],
             "type": "object"
           }
@@ -25030,12 +26414,24 @@
                     },
                     "type": "array"
                   },
+                  "landscapeId": {
+                    "description": "The landscape of the subscription the broadcast belongs to",
+                    "format": "id",
+                    "type": "string"
+                  },
                   "lastBatch": {
                     "type": "boolean"
+                  },
+                  "versionId": {
+                    "description": "The version of the subscription the broadcast belongs to",
+                    "format": "id",
+                    "type": "string"
                   }
                 },
                 "required": [
-                  "changes"
+                  "changes",
+                  "landscapeId",
+                  "versionId"
                 ],
                 "type": "object"
               }
@@ -25072,12 +26468,24 @@
                     },
                     "type": "array"
                   },
+                  "landscapeId": {
+                    "description": "The landscape of the subscription the broadcast belongs to",
+                    "format": "id",
+                    "type": "string"
+                  },
                   "lastBatch": {
                     "type": "boolean"
+                  },
+                  "versionId": {
+                    "description": "The version of the subscription the broadcast belongs to",
+                    "format": "id",
+                    "type": "string"
                   }
                 },
                 "required": [
-                  "changes"
+                  "changes",
+                  "landscapeId",
+                  "versionId"
                 ],
                 "type": "object"
               }
@@ -25982,7 +27390,13 @@
           "write",
           "admin"
         ],
-        "type": "string"
+        "type": "string",
+        "x-fern-enum": {
+          "billing": {
+            "deprecated": true,
+            "description": "@deprecated Billing access is moved into the billing flag on organization users."
+          }
+        }
       },
       "EditorLocationUpdate": {
         "properties": {
@@ -27151,6 +28565,12 @@
             "$ref": "#/components/schemas/ActionLandscapeExportProps"
           },
           {
+            "$ref": "#/components/schemas/ActionLandscapeImageImport"
+          },
+          {
+            "$ref": "#/components/schemas/ActionLandscapeImageImportProps"
+          },
+          {
             "$ref": "#/components/schemas/ActionLandscapeImport"
           },
           {
@@ -27427,6 +28847,24 @@
             "$ref": "#/components/schemas/ActionUser"
           },
           {
+            "$ref": "#/components/schemas/ActionUserAuthorizationGrant"
+          },
+          {
+            "$ref": "#/components/schemas/ActionUserAuthorizationGrantContext"
+          },
+          {
+            "$ref": "#/components/schemas/ActionUserAuthorizationGrantProps"
+          },
+          {
+            "$ref": "#/components/schemas/ActionUserAuthorizationRevoke"
+          },
+          {
+            "$ref": "#/components/schemas/ActionUserAuthorizationRevokeContext"
+          },
+          {
+            "$ref": "#/components/schemas/ActionUserAuthorizationRevokeProps"
+          },
+          {
             "$ref": "#/components/schemas/ActionUserLogin"
           },
           {
@@ -27524,6 +28962,9 @@
           },
           {
             "$ref": "#/components/schemas/AutomationTriggerOrganizationCreate"
+          },
+          {
+            "$ref": "#/components/schemas/AutomationTriggerOrganizationJoinRequest"
           },
           {
             "$ref": "#/components/schemas/AutomationTriggerOrganizationUpdated"
@@ -27883,9 +29324,6 @@
             "$ref": "#/components/schemas/Draft"
           },
           {
-            "$ref": "#/components/schemas/DraftChangeSummary"
-          },
-          {
             "$ref": "#/components/schemas/DraftConflict"
           },
           {
@@ -28150,6 +29588,9 @@
             "$ref": "#/components/schemas/HealthCheckStatus"
           },
           {
+            "$ref": "#/components/schemas/ImageImportErrorCode"
+          },
+          {
             "$ref": "#/components/schemas/ImportEntityType"
           },
           {
@@ -28190,6 +29631,12 @@
           },
           {
             "$ref": "#/components/schemas/LandscapeExportType"
+          },
+          {
+            "$ref": "#/components/schemas/LandscapeImageImport"
+          },
+          {
+            "$ref": "#/components/schemas/LandscapeImageImportResult"
           },
           {
             "$ref": "#/components/schemas/LandscapeImport"
@@ -28339,7 +29786,7 @@
             "$ref": "#/components/schemas/OrganizationActionType"
           },
           {
-            "$ref": "#/components/schemas/OrganizationAiModel"
+            "$ref": "#/components/schemas/OrganizationAiProvider"
           },
           {
             "$ref": "#/components/schemas/OrganizationBillingCurrency"
@@ -28399,6 +29846,9 @@
             "$ref": "#/components/schemas/OrganizationStatus"
           },
           {
+            "$ref": "#/components/schemas/OrganizationSuggestion"
+          },
+          {
             "$ref": "#/components/schemas/OrganizationUser"
           },
           {
@@ -28408,10 +29858,16 @@
             "$ref": "#/components/schemas/OrganizationUserInvite"
           },
           {
+            "$ref": "#/components/schemas/OrganizationUserInviteBinding"
+          },
+          {
             "$ref": "#/components/schemas/OrganizationUserInvitePartial"
           },
           {
             "$ref": "#/components/schemas/OrganizationUserInviteRequired"
+          },
+          {
+            "$ref": "#/components/schemas/OrganizationUserInviteStatus"
           },
           {
             "$ref": "#/components/schemas/Partial"
@@ -28577,6 +30033,21 @@
           },
           {
             "$ref": "#/components/schemas/ShareLinkStats"
+          },
+          {
+            "$ref": "#/components/schemas/SocketAdrClientEventName"
+          },
+          {
+            "$ref": "#/components/schemas/SocketAdrClientEvents"
+          },
+          {
+            "$ref": "#/components/schemas/SocketAdrClientSubscription"
+          },
+          {
+            "$ref": "#/components/schemas/SocketAdrServerEventName"
+          },
+          {
+            "$ref": "#/components/schemas/SocketAdrServerEvents"
           },
           {
             "$ref": "#/components/schemas/SocketClientAdrsEvents"
@@ -28909,6 +30380,21 @@
             "$ref": "#/components/schemas/SocketDomainServerEvents"
           },
           {
+            "$ref": "#/components/schemas/SocketDraftClientEventName"
+          },
+          {
+            "$ref": "#/components/schemas/SocketDraftClientEvents"
+          },
+          {
+            "$ref": "#/components/schemas/SocketDraftClientSubscription"
+          },
+          {
+            "$ref": "#/components/schemas/SocketDraftServerEventName"
+          },
+          {
+            "$ref": "#/components/schemas/SocketDraftServerEvents"
+          },
+          {
             "$ref": "#/components/schemas/SocketFlowClientEventName"
           },
           {
@@ -28925,6 +30411,15 @@
           },
           {
             "$ref": "#/components/schemas/SocketFlowsClientSubscription"
+          },
+          {
+            "$ref": "#/components/schemas/SocketMessageAdrBroadcast"
+          },
+          {
+            "$ref": "#/components/schemas/SocketMessageAdrClientSubscribe"
+          },
+          {
+            "$ref": "#/components/schemas/SocketMessageAdrClientUnsubscribe"
           },
           {
             "$ref": "#/components/schemas/SocketMessageCommentBroadcast"
@@ -28979,6 +30474,24 @@
           },
           {
             "$ref": "#/components/schemas/SocketMessageDomainClientUnsubscribe"
+          },
+          {
+            "$ref": "#/components/schemas/SocketMessageDraftBroadcast"
+          },
+          {
+            "$ref": "#/components/schemas/SocketMessageDraftClientSubscribe"
+          },
+          {
+            "$ref": "#/components/schemas/SocketMessageDraftClientUnsubscribe"
+          },
+          {
+            "$ref": "#/components/schemas/SocketMessageDraftTaskBroadcast"
+          },
+          {
+            "$ref": "#/components/schemas/SocketMessageDraftTaskClientSubscribe"
+          },
+          {
+            "$ref": "#/components/schemas/SocketMessageDraftTaskClientUnsubscribe"
           },
           {
             "$ref": "#/components/schemas/SocketMessageFlowBroadcast"
@@ -29665,7 +31178,16 @@
             "$ref": "#/components/schemas/WebhookEventCollection"
           },
           {
+            "$ref": "#/components/schemas/WebhookEventDeliveryStatus"
+          },
+          {
+            "$ref": "#/components/schemas/WebhookEventFilter"
+          },
+          {
             "$ref": "#/components/schemas/WebhookEventOperation"
+          },
+          {
+            "$ref": "#/components/schemas/WebhookEventResource"
           },
           {
             "$ref": "#/components/schemas/WebhookEventType"
@@ -31038,7 +32560,6 @@
   "paths": {
     "/landscapes/{landscapeId}/action-logs": {
       "get": {
-        "x-oauth-scope": "landscape",
         "security": [
           {
             "ApiKeyAuth": []
@@ -31058,6 +32579,7 @@
           "landscapes",
           "logs"
         ],
+        "x-oauth-scope": "landscape.read",
         "description": "List action logs",
         "operationId": "actionLogsList",
         "parameters": [
@@ -31086,14 +32608,14 @@
             }
           },
           {
-            "description": "The maximum number of items to return, defaults to 1000",
+            "description": "The maximum number of items to return",
             "in": "query",
             "name": "limit",
             "required": false,
             "schema": {
               "maximum": 10000,
               "minimum": 1,
-              "type": "number"
+              "type": "integer"
             }
           },
           {
@@ -31215,7 +32737,6 @@
     },
     "/landscapes/{landscapeId}/action-logs/{actionLogId}": {
       "get": {
-        "x-oauth-scope": "landscape",
         "security": [
           {
             "ApiKeyAuth": []
@@ -31235,6 +32756,7 @@
           "landscapes",
           "logs"
         ],
+        "x-oauth-scope": "landscape.read",
         "deprecated": true,
         "description": "Find an action log",
         "operationId": "actionLogFind",
@@ -31356,7 +32878,6 @@
     },
     "/landscapes/{landscapeId}/action-logs/{actionLogId}/children": {
       "get": {
-        "x-oauth-scope": "landscape",
         "security": [
           {
             "ApiKeyAuth": []
@@ -31376,6 +32897,7 @@
           "landscapes",
           "logs"
         ],
+        "x-oauth-scope": "landscape.read",
         "description": "List actions that happened as a result of a different action",
         "operationId": "actionLogChildrenList",
         "parameters": [
@@ -31412,14 +32934,14 @@
             }
           },
           {
-            "description": "The maximum number of items to return, defaults to 1000",
+            "description": "The maximum number of items to return",
             "in": "query",
             "name": "limit",
             "required": false,
             "schema": {
               "maximum": 10000,
               "minimum": 1,
-              "type": "number"
+              "type": "integer"
             }
           },
           {
@@ -31541,7 +33063,6 @@
     },
     "/landscapes/{landscapeId}/action-logs/stats/by-type": {
       "get": {
-        "x-oauth-scope": "landscape",
         "security": [
           {
             "ApiKeyAuth": []
@@ -31562,6 +33083,7 @@
           "logs",
           "stats"
         ],
+        "x-oauth-scope": "landscape.read",
         "description": "List total counts of actions for each action type (e.g. diagram-content-update, model-object-create)",
         "operationId": "actionLogStatsByType",
         "parameters": [
@@ -31681,7 +33203,6 @@
     },
     "/landscapes/{landscapeId}/action-logs/stats/by-entity": {
       "get": {
-        "x-oauth-scope": "landscape",
         "security": [
           {
             "ApiKeyAuth": []
@@ -31702,6 +33223,7 @@
           "logs",
           "stats"
         ],
+        "x-oauth-scope": "landscape.read",
         "description": "List total counts of actions for each entity identifier",
         "operationId": "actionLogStatsByEntity",
         "parameters": [
@@ -31821,7 +33343,6 @@
     },
     "/landscapes/{landscapeId}/versions/{versionId}/adrs": {
       "post": {
-        "x-oauth-scope": "landscape",
         "security": [
           {
             "ApiKeyAuth": []
@@ -31838,6 +33359,7 @@
           "public"
         ],
         "x-fern-sdk-group-name": "adrs",
+        "x-oauth-scope": "landscape.write",
         "operationId": "adrCreate",
         "parameters": [
           {
@@ -31975,7 +33497,6 @@
         "x-ice-panel-operation-type": "write"
       },
       "get": {
-        "x-oauth-scope": "landscape",
         "security": [
           {
             "ApiKeyAuth": []
@@ -31992,6 +33513,7 @@
           "public"
         ],
         "x-fern-sdk-group-name": "adrs",
+        "x-oauth-scope": "landscape.read",
         "operationId": "adrsList",
         "parameters": [
           {
@@ -32029,14 +33551,14 @@
             }
           },
           {
-            "description": "The maximum number of items to return, defaults to 1000",
+            "description": "The maximum number of items to return",
             "in": "query",
             "name": "limit",
             "required": false,
             "schema": {
               "maximum": 10000,
               "minimum": 1,
-              "type": "number"
+              "type": "integer"
             }
           }
         ],
@@ -32140,7 +33662,6 @@
     },
     "/landscapes/{landscapeId}/versions/{versionId}/adrs/{adrId}": {
       "delete": {
-        "x-oauth-scope": "landscape",
         "security": [
           {
             "ApiKeyAuth": []
@@ -32157,6 +33678,7 @@
           "public"
         ],
         "x-fern-sdk-group-name": "adrs",
+        "x-oauth-scope": "landscape.write",
         "operationId": "adrDelete",
         "parameters": [
           {
@@ -32285,7 +33807,6 @@
         "x-ice-panel-operation-type": "write"
       },
       "get": {
-        "x-oauth-scope": "landscape",
         "security": [
           {
             "ApiKeyAuth": []
@@ -32302,6 +33823,7 @@
           "public"
         ],
         "x-fern-sdk-group-name": "adrs",
+        "x-oauth-scope": "landscape.read",
         "operationId": "adrFind",
         "parameters": [
           {
@@ -32418,7 +33940,6 @@
         "x-ice-panel-operation-type": "read"
       },
       "patch": {
-        "x-oauth-scope": "landscape",
         "security": [
           {
             "ApiKeyAuth": []
@@ -32435,6 +33956,7 @@
           "public"
         ],
         "x-fern-sdk-group-name": "adrs",
+        "x-oauth-scope": "landscape.write",
         "operationId": "adrUpdate",
         "parameters": [
           {
@@ -32610,7 +34132,7 @@
           "catalog",
           "technologies"
         ],
-        "x-oauth-scope": "all",
+        "x-oauth-scope": "landscape.read",
         "description": "List technologies",
         "operationId": "catalogTechnologiesList",
         "parameters": [
@@ -32651,14 +34173,14 @@
             }
           },
           {
-            "description": "The maximum number of items to return, defaults to 1000",
+            "description": "The maximum number of items to return",
             "in": "query",
             "name": "limit",
             "required": false,
             "schema": {
               "maximum": 10000,
               "minimum": 1,
-              "type": "number"
+              "type": "integer"
             }
           }
         ],
@@ -32832,14 +34354,14 @@
             }
           },
           {
-            "description": "The maximum number of items to return, defaults to 1000",
+            "description": "The maximum number of items to return",
             "in": "query",
             "name": "limit",
             "required": false,
             "schema": {
               "maximum": 10000,
               "minimum": 1,
-              "type": "number"
+              "type": "integer"
             }
           },
           {
@@ -33099,7 +34621,7 @@
           "catalog",
           "technologies"
         ],
-        "x-oauth-scope": "all",
+        "x-oauth-scope": "landscape.read",
         "description": "Find a technology",
         "operationId": "catalogTechnologyFind",
         "parameters": [
@@ -33204,7 +34726,6 @@
     },
     "/landscapes/{landscapeId}/versions/{versionId}/comments/{commentId}/replies": {
       "get": {
-        "x-oauth-scope": "landscape",
         "security": [
           {
             "ApiKeyAuth": []
@@ -33224,6 +34745,7 @@
           "comments",
           "replies"
         ],
+        "x-oauth-scope": "landscape.read",
         "description": "List comment replies",
         "operationId": "commentRepliesList",
         "parameters": [
@@ -33352,7 +34874,6 @@
         "x-ice-panel-operation-type": "read"
       },
       "post": {
-        "x-oauth-scope": "landscape",
         "security": [
           {
             "ApiKeyAuth": []
@@ -33372,6 +34893,7 @@
           "comments",
           "replies"
         ],
+        "x-oauth-scope": "landscape.read",
         "description": "Create a comment reply",
         "operationId": "commentReplyCreate",
         "parameters": [
@@ -33519,7 +35041,6 @@
     },
     "/landscapes/{landscapeId}/versions/{versionId}/comments/{commentId}/replies/{commentReplyId}": {
       "get": {
-        "x-oauth-scope": "landscape",
         "security": [
           {
             "ApiKeyAuth": []
@@ -33539,6 +35060,7 @@
           "comments",
           "replies"
         ],
+        "x-oauth-scope": "landscape.read",
         "description": "Find a comment reply",
         "operationId": "commentReplyFind",
         "parameters": [
@@ -33672,7 +35194,6 @@
         "x-ice-panel-operation-type": "read"
       },
       "patch": {
-        "x-oauth-scope": "landscape",
         "security": [
           {
             "ApiKeyAuth": []
@@ -33692,6 +35213,7 @@
           "comments",
           "replies"
         ],
+        "x-oauth-scope": "landscape.read",
         "description": "Update a comment reply",
         "operationId": "commentReplyUpdate",
         "parameters": [
@@ -33855,7 +35377,6 @@
         "x-ice-panel-operation-type": "write"
       },
       "delete": {
-        "x-oauth-scope": "landscape",
         "security": [
           {
             "ApiKeyAuth": []
@@ -33875,6 +35396,7 @@
           "comments",
           "replies"
         ],
+        "x-oauth-scope": "landscape.read",
         "description": "Delete a comment reply",
         "operationId": "commentReplyDelete",
         "parameters": [
@@ -34022,7 +35544,6 @@
     },
     "/landscapes/{landscapeId}/versions/{versionId}/comments": {
       "get": {
-        "x-oauth-scope": "landscape",
         "security": [
           {
             "ApiKeyAuth": []
@@ -34039,6 +35560,7 @@
           "public"
         ],
         "x-fern-sdk-group-name": "comments",
+        "x-oauth-scope": "landscape.read",
         "operationId": "commentsList",
         "parameters": [
           {
@@ -34168,7 +35690,6 @@
         "x-ice-panel-operation-type": "read"
       },
       "post": {
-        "x-oauth-scope": "landscape",
         "security": [
           {
             "ApiKeyAuth": []
@@ -34185,6 +35706,7 @@
           "public"
         ],
         "x-fern-sdk-group-name": "comments",
+        "x-oauth-scope": "landscape.read",
         "operationId": "commentCreate",
         "parameters": [
           {
@@ -34323,7 +35845,6 @@
     },
     "/landscapes/{landscapeId}/versions/{versionId}/comments/{commentId}": {
       "get": {
-        "x-oauth-scope": "landscape",
         "security": [
           {
             "ApiKeyAuth": []
@@ -34340,6 +35861,7 @@
           "public"
         ],
         "x-fern-sdk-group-name": "comments",
+        "x-oauth-scope": "landscape.read",
         "operationId": "commentFind",
         "parameters": [
           {
@@ -34464,7 +35986,6 @@
         "x-ice-panel-operation-type": "read"
       },
       "patch": {
-        "x-oauth-scope": "landscape",
         "security": [
           {
             "ApiKeyAuth": []
@@ -34481,6 +36002,7 @@
           "public"
         ],
         "x-fern-sdk-group-name": "comments",
+        "x-oauth-scope": "landscape.read",
         "operationId": "commentUpdate",
         "parameters": [
           {
@@ -34635,7 +36157,6 @@
         "x-ice-panel-operation-type": "write"
       },
       "delete": {
-        "x-oauth-scope": "landscape",
         "security": [
           {
             "ApiKeyAuth": []
@@ -34652,6 +36173,7 @@
           "public"
         ],
         "x-fern-sdk-group-name": "comments",
+        "x-oauth-scope": "landscape.read",
         "operationId": "commentDelete",
         "parameters": [
           {
@@ -34798,7 +36320,6 @@
     },
     "/landscapes/{landscapeId}/versions/{versionId}/diagrams/{diagramId}/content": {
       "get": {
-        "x-oauth-scope": "landscape",
         "security": [
           {
             "ApiKeyAuth": []
@@ -34818,6 +36339,7 @@
           "diagrams",
           "content"
         ],
+        "x-oauth-scope": "landscape.read",
         "operationId": "diagramContentFind",
         "parameters": [
           {
@@ -34950,7 +36472,6 @@
         "x-ice-panel-operation-type": "read"
       },
       "patch": {
-        "x-oauth-scope": "landscape",
         "security": [
           {
             "ApiKeyAuth": []
@@ -34970,6 +36491,7 @@
           "diagrams",
           "content"
         ],
+        "x-oauth-scope": "landscape.write",
         "operationId": "diagramContentUpdate",
         "parameters": [
           {
@@ -35134,7 +36656,6 @@
     },
     "/landscapes/{landscapeId}/versions/{versionId}/diagram-groups": {
       "get": {
-        "x-oauth-scope": "landscape",
         "security": [
           {
             "ApiKeyAuth": []
@@ -35154,6 +36675,7 @@
           "diagrams",
           "groups"
         ],
+        "x-oauth-scope": "landscape.read",
         "operationId": "diagramGroupsList",
         "parameters": [
           {
@@ -35179,6 +36701,25 @@
             "schema": {
               "$ref": "#/components/schemas/DiagramGroupFilter"
             }
+          },
+          {
+            "in": "query",
+            "name": "cursor",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "The maximum number of items to return",
+            "in": "query",
+            "name": "limit",
+            "required": false,
+            "schema": {
+              "maximum": 10000,
+              "minimum": 1,
+              "type": "integer"
+            }
           }
         ],
         "responses": {
@@ -35192,6 +36733,9 @@
                         "$ref": "#/components/schemas/DiagramGroup"
                       },
                       "type": "array"
+                    },
+                    "nextCursor": {
+                      "type": "string"
                     }
                   },
                   "required": [
@@ -35275,13 +36819,17 @@
           }
         },
         "summary": "List",
+        "x-fern-pagination": {
+          "cursor": "$request.cursor",
+          "next_cursor": "$response.nextCursor",
+          "results": "$response.diagramGroups"
+        },
         "x-fern-request-name": "DiagramGroupsListRequest",
         "x-fern-sdk-method-name": "list",
         "x-ice-panel-operation-subject": "diagram",
         "x-ice-panel-operation-type": "read"
       },
       "post": {
-        "x-oauth-scope": "landscape",
         "security": [
           {
             "ApiKeyAuth": []
@@ -35301,6 +36849,7 @@
           "diagrams",
           "groups"
         ],
+        "x-oauth-scope": "landscape.write",
         "operationId": "diagramGroupCreate",
         "parameters": [
           {
@@ -35439,7 +36988,6 @@
     },
     "/landscapes/{landscapeId}/versions/{versionId}/diagram-groups/{diagramGroupId}": {
       "get": {
-        "x-oauth-scope": "landscape",
         "security": [
           {
             "ApiKeyAuth": []
@@ -35459,6 +37007,7 @@
           "diagrams",
           "groups"
         ],
+        "x-oauth-scope": "landscape.read",
         "operationId": "diagramGroupFind",
         "parameters": [
           {
@@ -35583,7 +37132,6 @@
         "x-ice-panel-operation-type": "read"
       },
       "head": {
-        "x-oauth-scope": "landscape",
         "security": [
           {
             "ApiKeyAuth": []
@@ -35603,6 +37151,7 @@
           "diagrams",
           "groups"
         ],
+        "x-oauth-scope": "landscape.read",
         "operationId": "diagramGroupExists",
         "parameters": [
           {
@@ -35667,7 +37216,6 @@
         "x-ice-panel-operation-type": "read"
       },
       "patch": {
-        "x-oauth-scope": "landscape",
         "security": [
           {
             "ApiKeyAuth": []
@@ -35687,6 +37235,7 @@
           "diagrams",
           "groups"
         ],
+        "x-oauth-scope": "landscape.write",
         "operationId": "diagramGroupUpdate",
         "parameters": [
           {
@@ -35831,7 +37380,6 @@
         "x-ice-panel-operation-type": "write"
       },
       "delete": {
-        "x-oauth-scope": "landscape",
         "security": [
           {
             "ApiKeyAuth": []
@@ -35851,6 +37399,7 @@
           "diagrams",
           "groups"
         ],
+        "x-oauth-scope": "landscape.write",
         "operationId": "diagramGroupDelete",
         "parameters": [
           {
@@ -35987,7 +37536,6 @@
     },
     "/landscapes/{landscapeId}/versions/{versionId}/diagrams": {
       "get": {
-        "x-oauth-scope": "landscape",
         "security": [
           {
             "ApiKeyAuth": []
@@ -36004,6 +37552,7 @@
           "public"
         ],
         "x-fern-sdk-group-name": "diagrams",
+        "x-oauth-scope": "landscape.read",
         "operationId": "diagramsList",
         "parameters": [
           {
@@ -36029,6 +37578,25 @@
             "schema": {
               "$ref": "#/components/schemas/DiagramFilter"
             }
+          },
+          {
+            "in": "query",
+            "name": "cursor",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "The maximum number of items to return",
+            "in": "query",
+            "name": "limit",
+            "required": false,
+            "schema": {
+              "maximum": 10000,
+              "minimum": 1,
+              "type": "integer"
+            }
           }
         ],
         "responses": {
@@ -36042,6 +37610,9 @@
                         "$ref": "#/components/schemas/Diagram"
                       },
                       "type": "array"
+                    },
+                    "nextCursor": {
+                      "type": "string"
                     }
                   },
                   "required": [
@@ -36125,13 +37696,17 @@
           }
         },
         "summary": "List",
+        "x-fern-pagination": {
+          "cursor": "$request.cursor",
+          "next_cursor": "$response.nextCursor",
+          "results": "$response.diagrams"
+        },
         "x-fern-request-name": "DiagramsListRequest",
         "x-fern-sdk-method-name": "list",
         "x-ice-panel-operation-subject": "diagram",
         "x-ice-panel-operation-type": "read"
       },
       "post": {
-        "x-oauth-scope": "landscape",
         "security": [
           {
             "ApiKeyAuth": []
@@ -36148,6 +37723,7 @@
           "public"
         ],
         "x-fern-sdk-group-name": "diagrams",
+        "x-oauth-scope": "landscape.write",
         "operationId": "diagramCreate",
         "parameters": [
           {
@@ -36308,7 +37884,6 @@
     },
     "/landscapes/{landscapeId}/versions/{versionId}/diagrams/{diagramId}": {
       "get": {
-        "x-oauth-scope": "landscape",
         "security": [
           {
             "ApiKeyAuth": []
@@ -36325,6 +37900,7 @@
           "public"
         ],
         "x-fern-sdk-group-name": "diagrams",
+        "x-oauth-scope": "landscape.read",
         "operationId": "diagramFind",
         "parameters": [
           {
@@ -36457,7 +38033,6 @@
         "x-ice-panel-operation-type": "read"
       },
       "head": {
-        "x-oauth-scope": "landscape",
         "security": [
           {
             "ApiKeyAuth": []
@@ -36474,6 +38049,7 @@
           "public"
         ],
         "x-fern-sdk-group-name": "diagrams",
+        "x-oauth-scope": "landscape.read",
         "operationId": "diagramExists",
         "parameters": [
           {
@@ -36546,7 +38122,6 @@
         "x-ice-panel-operation-type": "read"
       },
       "patch": {
-        "x-oauth-scope": "landscape",
         "security": [
           {
             "ApiKeyAuth": []
@@ -36563,6 +38138,7 @@
           "public"
         ],
         "x-fern-sdk-group-name": "diagrams",
+        "x-oauth-scope": "landscape.write",
         "operationId": "diagramUpdate",
         "parameters": [
           {
@@ -36728,7 +38304,6 @@
         "x-ice-panel-operation-type": "write"
       },
       "delete": {
-        "x-oauth-scope": "landscape",
         "security": [
           {
             "ApiKeyAuth": []
@@ -36745,6 +38320,7 @@
           "public"
         ],
         "x-fern-sdk-group-name": "diagrams",
+        "x-oauth-scope": "landscape.write",
         "operationId": "diagramDelete",
         "parameters": [
           {
@@ -36889,7 +38465,6 @@
     },
     "/landscapes/{landscapeId}/versions/{versionId}/diagrams/{diagramId}/export/image/{diagramExportImageId}": {
       "get": {
-        "x-oauth-scope": "landscape",
         "security": [
           {
             "ApiKeyAuth": []
@@ -36909,6 +38484,7 @@
           "diagrams",
           "export"
         ],
+        "x-oauth-scope": "landscape.read",
         "operationId": "diagramExportImageFind",
         "parameters": [
           {
@@ -37043,7 +38619,6 @@
     },
     "/landscapes/{landscapeId}/versions/{versionId}/diagrams/{diagramId}/export/image": {
       "post": {
-        "x-oauth-scope": "landscape",
         "security": [
           {
             "ApiKeyAuth": []
@@ -37063,6 +38638,7 @@
           "diagrams",
           "export"
         ],
+        "x-oauth-scope": "landscape.read",
         "operationId": "diagramExportImageCreate",
         "parameters": [
           {
@@ -37200,7 +38776,6 @@
     },
     "/landscapes/{landscapeId}/versions/{versionId}/diagrams/thumbnails": {
       "get": {
-        "x-oauth-scope": "landscape",
         "security": [
           {
             "ApiKeyAuth": []
@@ -37217,6 +38792,7 @@
           "public"
         ],
         "x-fern-sdk-group-name": "diagrams",
+        "x-oauth-scope": "landscape.read",
         "operationId": "diagramThumbnailsList",
         "parameters": [
           {
@@ -37346,7 +38922,6 @@
     },
     "/landscapes/{landscapeId}/versions/{versionId}/diagrams/{diagramId}/thumbnail": {
       "get": {
-        "x-oauth-scope": "landscape",
         "security": [
           {
             "ApiKeyAuth": []
@@ -37363,6 +38938,7 @@
           "public"
         ],
         "x-fern-sdk-group-name": "diagrams",
+        "x-oauth-scope": "landscape.read",
         "operationId": "diagramThumbnailGet",
         "parameters": [
           {
@@ -37489,7 +39065,6 @@
     },
     "/landscapes/{landscapeId}/versions/{versionId}/domains": {
       "get": {
-        "x-oauth-scope": "landscape",
         "security": [
           {
             "ApiKeyAuth": []
@@ -37506,6 +39081,7 @@
           "public"
         ],
         "x-fern-sdk-group-name": "domains",
+        "x-oauth-scope": "landscape.read",
         "operationId": "domainsList",
         "parameters": [
           {
@@ -37531,6 +39107,25 @@
             "schema": {
               "$ref": "#/components/schemas/DomainFilter"
             }
+          },
+          {
+            "in": "query",
+            "name": "cursor",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "The maximum number of items to return",
+            "in": "query",
+            "name": "limit",
+            "required": false,
+            "schema": {
+              "maximum": 10000,
+              "minimum": 1,
+              "type": "integer"
+            }
           }
         ],
         "responses": {
@@ -37544,6 +39139,9 @@
                         "$ref": "#/components/schemas/Domain"
                       },
                       "type": "array"
+                    },
+                    "nextCursor": {
+                      "type": "string"
                     }
                   },
                   "required": [
@@ -37627,13 +39225,17 @@
           }
         },
         "summary": "List",
+        "x-fern-pagination": {
+          "cursor": "$request.cursor",
+          "next_cursor": "$response.nextCursor",
+          "results": "$response.domains"
+        },
         "x-fern-request-name": "DomainsListRequest",
         "x-fern-sdk-method-name": "list",
         "x-ice-panel-operation-subject": "domain",
         "x-ice-panel-operation-type": "read"
       },
       "post": {
-        "x-oauth-scope": "landscape",
         "security": [
           {
             "ApiKeyAuth": []
@@ -37650,6 +39252,7 @@
           "public"
         ],
         "x-fern-sdk-group-name": "domains",
+        "x-oauth-scope": "landscape.write",
         "operationId": "domainCreate",
         "parameters": [
           {
@@ -37788,7 +39391,6 @@
     },
     "/landscapes/{landscapeId}/versions/{versionId}/domains/{domainId}": {
       "get": {
-        "x-oauth-scope": "landscape",
         "security": [
           {
             "ApiKeyAuth": []
@@ -37805,6 +39407,7 @@
           "public"
         ],
         "x-fern-sdk-group-name": "domains",
+        "x-oauth-scope": "landscape.read",
         "operationId": "domainFind",
         "parameters": [
           {
@@ -37929,7 +39532,6 @@
         "x-ice-panel-operation-type": "read"
       },
       "head": {
-        "x-oauth-scope": "landscape",
         "security": [
           {
             "ApiKeyAuth": []
@@ -37946,6 +39548,7 @@
           "public"
         ],
         "x-fern-sdk-group-name": "domains",
+        "x-oauth-scope": "landscape.read",
         "operationId": "domainExists",
         "parameters": [
           {
@@ -38010,7 +39613,6 @@
         "x-ice-panel-operation-type": "read"
       },
       "patch": {
-        "x-oauth-scope": "landscape",
         "security": [
           {
             "ApiKeyAuth": []
@@ -38027,6 +39629,7 @@
           "public"
         ],
         "x-fern-sdk-group-name": "domains",
+        "x-oauth-scope": "landscape.write",
         "operationId": "domainUpdate",
         "parameters": [
           {
@@ -38181,7 +39784,6 @@
         "x-ice-panel-operation-type": "write"
       },
       "delete": {
-        "x-oauth-scope": "landscape",
         "security": [
           {
             "ApiKeyAuth": []
@@ -38198,6 +39800,7 @@
           "public"
         ],
         "x-fern-sdk-group-name": "domains",
+        "x-oauth-scope": "landscape.write",
         "operationId": "domainDelete",
         "parameters": [
           {
@@ -38334,7 +39937,6 @@
     },
     "/landscapes/{landscapeId}/versions/{versionId}/drafts": {
       "get": {
-        "x-oauth-scope": "landscape",
         "security": [
           {
             "ApiKeyAuth": []
@@ -38351,6 +39953,7 @@
           "public"
         ],
         "x-fern-sdk-group-name": "drafts",
+        "x-oauth-scope": "landscape.read",
         "operationId": "draftsList",
         "parameters": [
           {
@@ -38469,7 +40072,6 @@
         "x-ice-panel-operation-type": "read"
       },
       "post": {
-        "x-oauth-scope": "landscape",
         "security": [
           {
             "ApiKeyAuth": []
@@ -38486,6 +40088,7 @@
           "public"
         ],
         "x-fern-sdk-group-name": "drafts",
+        "x-oauth-scope": "landscape.write",
         "operationId": "draftCreate",
         "parameters": [
           {
@@ -38624,7 +40227,6 @@
     },
     "/landscapes/{landscapeId}/versions/{versionId}/drafts/{draftId}": {
       "get": {
-        "x-oauth-scope": "landscape",
         "security": [
           {
             "ApiKeyAuth": []
@@ -38641,6 +40243,7 @@
           "public"
         ],
         "x-fern-sdk-group-name": "drafts",
+        "x-oauth-scope": "landscape.read",
         "operationId": "draftFind",
         "parameters": [
           {
@@ -38755,7 +40358,6 @@
         "x-ice-panel-operation-type": "read"
       },
       "patch": {
-        "x-oauth-scope": "landscape",
         "security": [
           {
             "ApiKeyAuth": []
@@ -38772,6 +40374,7 @@
           "public"
         ],
         "x-fern-sdk-group-name": "drafts",
+        "x-oauth-scope": "landscape.write",
         "operationId": "draftUpdate",
         "parameters": [
           {
@@ -38916,7 +40519,6 @@
         "x-ice-panel-operation-type": "write"
       },
       "delete": {
-        "x-oauth-scope": "landscape",
         "security": [
           {
             "ApiKeyAuth": []
@@ -38933,6 +40535,7 @@
           "public"
         ],
         "x-fern-sdk-group-name": "drafts",
+        "x-oauth-scope": "landscape.write",
         "operationId": "draftDelete",
         "parameters": [
           {
@@ -39061,7 +40664,6 @@
     },
     "/landscapes/{landscapeId}/versions/{versionId}/drafts/{draftId}/merge": {
       "post": {
-        "x-oauth-scope": "landscape",
         "security": [
           {
             "ApiKeyAuth": []
@@ -39078,6 +40680,7 @@
           "public"
         ],
         "x-fern-sdk-group-name": "drafts",
+        "x-oauth-scope": "landscape.write",
         "operationId": "draftMerge",
         "parameters": [
           {
@@ -39224,7 +40827,6 @@
     },
     "/landscapes/{landscapeId}/versions/{versionId}/flows": {
       "get": {
-        "x-oauth-scope": "landscape",
         "security": [
           {
             "ApiKeyAuth": []
@@ -39241,6 +40843,7 @@
           "public"
         ],
         "x-fern-sdk-group-name": "flows",
+        "x-oauth-scope": "landscape.read",
         "operationId": "flowsList",
         "parameters": [
           {
@@ -39266,6 +40869,25 @@
             "schema": {
               "$ref": "#/components/schemas/FlowFilter"
             }
+          },
+          {
+            "in": "query",
+            "name": "cursor",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "The maximum number of items to return",
+            "in": "query",
+            "name": "limit",
+            "required": false,
+            "schema": {
+              "maximum": 10000,
+              "minimum": 1,
+              "type": "integer"
+            }
           }
         ],
         "responses": {
@@ -39279,6 +40901,9 @@
                         "$ref": "#/components/schemas/Flow"
                       },
                       "type": "array"
+                    },
+                    "nextCursor": {
+                      "type": "string"
                     }
                   },
                   "required": [
@@ -39362,13 +40987,17 @@
           }
         },
         "summary": "List",
+        "x-fern-pagination": {
+          "cursor": "$request.cursor",
+          "next_cursor": "$response.nextCursor",
+          "results": "$response.flows"
+        },
         "x-fern-request-name": "FlowsListRequest",
         "x-fern-sdk-method-name": "list",
         "x-ice-panel-operation-subject": "flow",
         "x-ice-panel-operation-type": "read"
       },
       "post": {
-        "x-oauth-scope": "landscape",
         "security": [
           {
             "ApiKeyAuth": []
@@ -39385,6 +41014,7 @@
           "public"
         ],
         "x-fern-sdk-group-name": "flows",
+        "x-oauth-scope": "landscape.write",
         "operationId": "flowCreate",
         "parameters": [
           {
@@ -39523,7 +41153,6 @@
     },
     "/landscapes/{landscapeId}/versions/{versionId}/flows/{flowId}": {
       "get": {
-        "x-oauth-scope": "landscape",
         "security": [
           {
             "ApiKeyAuth": []
@@ -39540,6 +41169,7 @@
           "public"
         ],
         "x-fern-sdk-group-name": "flows",
+        "x-oauth-scope": "landscape.read",
         "operationId": "flowFind",
         "parameters": [
           {
@@ -39664,7 +41294,6 @@
         "x-ice-panel-operation-type": "read"
       },
       "head": {
-        "x-oauth-scope": "landscape",
         "security": [
           {
             "ApiKeyAuth": []
@@ -39681,6 +41310,7 @@
           "public"
         ],
         "x-fern-sdk-group-name": "flows",
+        "x-oauth-scope": "landscape.read",
         "operationId": "flowExists",
         "parameters": [
           {
@@ -39745,7 +41375,6 @@
         "x-ice-panel-operation-type": "read"
       },
       "patch": {
-        "x-oauth-scope": "landscape",
         "security": [
           {
             "ApiKeyAuth": []
@@ -39762,6 +41391,7 @@
           "public"
         ],
         "x-fern-sdk-group-name": "flows",
+        "x-oauth-scope": "landscape.write",
         "operationId": "flowUpdate",
         "parameters": [
           {
@@ -39916,7 +41546,6 @@
         "x-ice-panel-operation-type": "write"
       },
       "delete": {
-        "x-oauth-scope": "landscape",
         "security": [
           {
             "ApiKeyAuth": []
@@ -39933,6 +41562,7 @@
           "public"
         ],
         "x-fern-sdk-group-name": "flows",
+        "x-oauth-scope": "landscape.write",
         "operationId": "flowDelete",
         "parameters": [
           {
@@ -40069,7 +41699,6 @@
     },
     "/landscapes/{landscapeId}/versions/{versionId}/flows/thumbnails": {
       "get": {
-        "x-oauth-scope": "landscape",
         "security": [
           {
             "ApiKeyAuth": []
@@ -40086,6 +41715,7 @@
           "public"
         ],
         "x-fern-sdk-group-name": "flows",
+        "x-oauth-scope": "landscape.read",
         "operationId": "flowThumbnailsList",
         "parameters": [
           {
@@ -40215,7 +41845,6 @@
     },
     "/landscapes/{landscapeId}/versions/{versionId}/flows/{flowId}/thumbnail": {
       "get": {
-        "x-oauth-scope": "landscape",
         "security": [
           {
             "ApiKeyAuth": []
@@ -40232,6 +41861,7 @@
           "public"
         ],
         "x-fern-sdk-group-name": "flows",
+        "x-oauth-scope": "landscape.read",
         "operationId": "flowThumbnailGet",
         "parameters": [
           {
@@ -40358,7 +41988,6 @@
     },
     "/landscapes/{landscapeId}/versions/{versionId}/flows/{flowId}/export/text": {
       "get": {
-        "x-oauth-scope": "landscape",
         "security": [
           {
             "ApiKeyAuth": []
@@ -40378,6 +42007,7 @@
           "flows",
           "export"
         ],
+        "x-oauth-scope": "landscape.read",
         "operationId": "flowExportText",
         "parameters": [
           {
@@ -40492,7 +42122,6 @@
     },
     "/landscapes/{landscapeId}/versions/{versionId}/flows/{flowId}/export/code": {
       "get": {
-        "x-oauth-scope": "landscape",
         "security": [
           {
             "ApiKeyAuth": []
@@ -40512,6 +42141,7 @@
           "flows",
           "export"
         ],
+        "x-oauth-scope": "landscape.read",
         "operationId": "flowExportCode",
         "parameters": [
           {
@@ -40626,7 +42256,6 @@
     },
     "/landscapes/{landscapeId}/versions/{versionId}/flows/{flowId}/export/mermaid": {
       "get": {
-        "x-oauth-scope": "landscape",
         "security": [
           {
             "ApiKeyAuth": []
@@ -40646,6 +42275,7 @@
           "flows",
           "export"
         ],
+        "x-oauth-scope": "landscape.read",
         "operationId": "flowExportMermaid",
         "parameters": [
           {
@@ -40760,7 +42390,6 @@
     },
     "/landscapes/{landscapeId}": {
       "get": {
-        "x-oauth-scope": "landscape",
         "security": [
           {
             "ApiKeyAuth": []
@@ -40777,6 +42406,7 @@
           "public"
         ],
         "x-fern-sdk-group-name": "landscapes",
+        "x-oauth-scope": "landscape.read",
         "operationId": "landscapeFind",
         "parameters": [
           {
@@ -40875,7 +42505,6 @@
         "x-ice-panel-operation-type": "read"
       },
       "patch": {
-        "x-oauth-scope": "landscape",
         "security": [
           {
             "ApiKeyAuth": []
@@ -40892,6 +42521,7 @@
           "public"
         ],
         "x-fern-sdk-group-name": "landscapes",
+        "x-oauth-scope": "landscape.write",
         "operationId": "landscapeUpdate",
         "parameters": [
           {
@@ -41020,7 +42650,6 @@
         "x-ice-panel-operation-type": "write"
       },
       "delete": {
-        "x-oauth-scope": "landscape",
         "security": [
           {
             "ApiKeyAuth": []
@@ -41037,6 +42666,7 @@
           "public"
         ],
         "x-fern-sdk-group-name": "landscapes",
+        "x-oauth-scope": "landscape.write",
         "operationId": "landscapeDelete",
         "parameters": [
           {
@@ -41149,7 +42779,6 @@
     },
     "/landscapes/{landscapeId}/duplicate": {
       "post": {
-        "x-oauth-scope": "landscape",
         "security": [
           {
             "ApiKeyAuth": []
@@ -41166,6 +42795,7 @@
           "public"
         ],
         "x-fern-sdk-group-name": "landscapes",
+        "x-oauth-scope": "landscape.write",
         "operationId": "landscapeDuplicate",
         "parameters": [
           {
@@ -41304,7 +42934,6 @@
     },
     "/landscapes/{landscapeId}/copy": {
       "post": {
-        "x-oauth-scope": "landscape",
         "security": [
           {
             "ApiKeyAuth": []
@@ -41321,6 +42950,7 @@
           "public"
         ],
         "x-fern-sdk-group-name": "landscapes",
+        "x-oauth-scope": "landscape.write",
         "operationId": "landscapeCopy",
         "parameters": [
           {
@@ -41451,7 +43081,6 @@
     },
     "/landscapes/{landscapeId}/versions/{versionId}/search": {
       "get": {
-        "x-oauth-scope": "landscape",
         "security": [
           {
             "ApiKeyAuth": []
@@ -41468,6 +43097,7 @@
           "public"
         ],
         "x-fern-sdk-group-name": "landscapes",
+        "x-oauth-scope": "landscape.read",
         "description": "Search the entire landscape",
         "operationId": "landscapeSearch",
         "parameters": [
@@ -41623,7 +43253,6 @@
     },
     "/landscapes/{landscapeId}/versions/{versionId}/export": {
       "post": {
-        "x-oauth-scope": "landscape",
         "security": [
           {
             "ApiKeyAuth": []
@@ -41644,6 +43273,7 @@
           "export"
         ],
         "x-readonly-override": true,
+        "x-oauth-scope": "landscape.read",
         "description": "Create a background job that exports a landscape in the specified format.",
         "operationId": "landscapeExport",
         "parameters": [
@@ -41789,7 +43419,6 @@
     },
     "/landscapes/{landscapeId}/versions/{versionId}/export/{landscapeExportId}": {
       "get": {
-        "x-oauth-scope": "landscape",
         "security": [
           {
             "ApiKeyAuth": []
@@ -41810,6 +43439,7 @@
           "export"
         ],
         "x-readonly-override": true,
+        "x-oauth-scope": "landscape.read",
         "description": "Get the status of a landscape export job.",
         "operationId": "landscapeExportFind",
         "parameters": [
@@ -41937,7 +43567,6 @@
     },
     "/landscapes/{landscapeId}/versions/{versionId}/import": {
       "post": {
-        "x-oauth-scope": "landscape",
         "security": [
           {
             "ApiKeyAuth": []
@@ -41957,6 +43586,7 @@
           "landscapes",
           "import"
         ],
+        "x-oauth-scope": "landscape.write",
         "description": "Create a background job that imports a landscape from JSON format.\n\nThe `JSONSchema` can be accessed at `api.icepanel.io/v1/schemas/LandscapeImportData` for automations or using LLMs for generation.",
         "operationId": "landscapeImport",
         "parameters": [
@@ -42111,7 +43741,6 @@
     "/landscapes/{landscapeId}/versions/{versionId}/import/{landscapeImportId}": {
       "get": {
         "description": "Get the status of a landscape import job.",
-        "x-oauth-scope": "landscape",
         "security": [
           {
             "ApiKeyAuth": []
@@ -42131,6 +43760,7 @@
           "landscapes",
           "import"
         ],
+        "x-oauth-scope": "landscape.read",
         "operationId": "landscapeImportFind",
         "parameters": [
           {
@@ -42257,7 +43887,6 @@
     },
     "/landscapes/{landscapeId}/versions/{versionId}/model/connections": {
       "get": {
-        "x-oauth-scope": "landscape",
         "security": [
           {
             "ApiKeyAuth": []
@@ -42277,6 +43906,7 @@
           "model",
           "connections"
         ],
+        "x-oauth-scope": "landscape.read",
         "operationId": "modelConnectionsList",
         "parameters": [
           {
@@ -42319,15 +43949,16 @@
             "name": "cursor",
             "required": false,
             "schema": {
-              "format": "id",
               "type": "string"
             }
           },
           {
+            "description": "The maximum number of items to return",
             "in": "query",
             "name": "limit",
             "required": false,
             "schema": {
+              "maximum": 10000,
               "minimum": 1,
               "type": "integer"
             }
@@ -42441,7 +44072,6 @@
         "x-ice-panel-operation-type": "read"
       },
       "post": {
-        "x-oauth-scope": "landscape",
         "security": [
           {
             "ApiKeyAuth": []
@@ -42461,6 +44091,7 @@
           "model",
           "connections"
         ],
+        "x-oauth-scope": "landscape.write",
         "operationId": "modelConnectionCreate",
         "parameters": [
           {
@@ -42599,7 +44230,6 @@
     },
     "/landscapes/{landscapeId}/versions/{versionId}/model/connections/{modelConnectionId}": {
       "get": {
-        "x-oauth-scope": "landscape",
         "security": [
           {
             "ApiKeyAuth": []
@@ -42619,6 +44249,7 @@
           "model",
           "connections"
         ],
+        "x-oauth-scope": "landscape.read",
         "operationId": "modelConnectionFind",
         "parameters": [
           {
@@ -42754,7 +44385,6 @@
         "x-ice-panel-operation-type": "read"
       },
       "patch": {
-        "x-oauth-scope": "landscape",
         "security": [
           {
             "ApiKeyAuth": []
@@ -42774,6 +44404,7 @@
           "model",
           "connections"
         ],
+        "x-oauth-scope": "landscape.write",
         "operationId": "modelConnectionUpdate",
         "parameters": [
           {
@@ -42936,7 +44567,6 @@
         "x-ice-panel-operation-type": "write"
       },
       "delete": {
-        "x-oauth-scope": "landscape",
         "security": [
           {
             "ApiKeyAuth": []
@@ -42956,6 +44586,7 @@
           "model",
           "connections"
         ],
+        "x-oauth-scope": "landscape.write",
         "operationId": "modelConnectionDelete",
         "parameters": [
           {
@@ -43092,7 +44723,6 @@
     },
     "/landscapes/{landscapeId}/versions/{versionId}/model/connections/export/csv": {
       "get": {
-        "x-oauth-scope": "landscape",
         "security": [
           {
             "ApiKeyAuth": []
@@ -43113,6 +44743,7 @@
           "connections",
           "export"
         ],
+        "x-oauth-scope": "landscape.read",
         "deprecated": true,
         "description": "Use the /landscapes/{landscapeId}/versions/{versionId}/export endpoint with type=connection-csv instead",
         "operationId": "modelConnectionsExportCsv",
@@ -43226,7 +44857,6 @@
     },
     "/landscapes/{landscapeId}/versions/{versionId}/model/connections/{modelConnectionId}/generate-description": {
       "post": {
-        "x-oauth-scope": "landscape",
         "security": [
           {
             "ApiKeyAuth": []
@@ -43246,6 +44876,7 @@
           "model",
           "connections"
         ],
+        "x-oauth-scope": "landscape.read",
         "description": "Generate a description for a model connection",
         "operationId": "modelConnectionGenerateDescription",
         "parameters": [
@@ -43403,7 +45034,6 @@
     },
     "/landscapes/{landscapeId}/versions/{versionId}/model/dependencies": {
       "get": {
-        "x-oauth-scope": "landscape",
         "security": [
           {
             "ApiKeyAuth": []
@@ -43423,6 +45053,7 @@
           "model",
           "objects"
         ],
+        "x-oauth-scope": "landscape.read",
         "description": "Returns the incoming and outgoing dependencies for each requested object. Objects can be specified by ID or by label key-value pairs (or both): label pairs use OR semantics so an object matching any pair is included. Results are filtered by tags and/or technologies when provided: within each filter array the semantics are OR (any match passes), and between the two filter dimensions the semantics are AND (an object must satisfy both when both are specified).",
         "operationId": "modelObjectDependenciesList",
         "parameters": [
@@ -43568,7 +45199,6 @@
     },
     "/landscapes/{landscapeId}/versions/{versionId}/model/objects": {
       "get": {
-        "x-oauth-scope": "landscape",
         "security": [
           {
             "ApiKeyAuth": []
@@ -43588,6 +45218,7 @@
           "model",
           "objects"
         ],
+        "x-oauth-scope": "landscape.read",
         "operationId": "modelObjectsList",
         "parameters": [
           {
@@ -43630,15 +45261,16 @@
             "name": "cursor",
             "required": false,
             "schema": {
-              "format": "id",
               "type": "string"
             }
           },
           {
+            "description": "The maximum number of items to return",
             "in": "query",
             "name": "limit",
             "required": false,
             "schema": {
+              "maximum": 10000,
               "minimum": 1,
               "type": "integer"
             }
@@ -43752,7 +45384,6 @@
         "x-ice-panel-operation-type": "read"
       },
       "post": {
-        "x-oauth-scope": "landscape",
         "security": [
           {
             "ApiKeyAuth": []
@@ -43772,6 +45403,7 @@
           "model",
           "objects"
         ],
+        "x-oauth-scope": "landscape.write",
         "operationId": "modelObjectCreate",
         "parameters": [
           {
@@ -43910,7 +45542,6 @@
     },
     "/landscapes/{landscapeId}/versions/{versionId}/model/objects/{modelObjectId}": {
       "get": {
-        "x-oauth-scope": "landscape",
         "security": [
           {
             "ApiKeyAuth": []
@@ -43930,6 +45561,7 @@
           "model",
           "objects"
         ],
+        "x-oauth-scope": "landscape.read",
         "operationId": "modelObjectFind",
         "parameters": [
           {
@@ -44065,7 +45697,6 @@
         "x-ice-panel-operation-type": "read"
       },
       "patch": {
-        "x-oauth-scope": "landscape",
         "security": [
           {
             "ApiKeyAuth": []
@@ -44085,6 +45716,7 @@
           "model",
           "objects"
         ],
+        "x-oauth-scope": "landscape.write",
         "operationId": "modelObjectUpdate",
         "parameters": [
           {
@@ -44239,7 +45871,6 @@
         "x-ice-panel-operation-type": "write"
       },
       "delete": {
-        "x-oauth-scope": "landscape",
         "security": [
           {
             "ApiKeyAuth": []
@@ -44259,6 +45890,7 @@
           "model",
           "objects"
         ],
+        "x-oauth-scope": "landscape.write",
         "operationId": "modelObjectDelete",
         "parameters": [
           {
@@ -44409,7 +46041,6 @@
     },
     "/landscapes/{landscapeId}/versions/{versionId}/model/objects/{modelObjectId}/dependencies/export/json": {
       "get": {
-        "x-oauth-scope": "landscape",
         "security": [
           {
             "ApiKeyAuth": []
@@ -44430,6 +46061,7 @@
           "objects",
           "export"
         ],
+        "x-oauth-scope": "landscape.read",
         "description": "Export object dependencies as JSON",
         "operationId": "modelObjectDependenciesExportJson",
         "parameters": [
@@ -44549,7 +46181,6 @@
     },
     "/landscapes/{landscapeId}/versions/{versionId}/model/objects/export/csv": {
       "get": {
-        "x-oauth-scope": "landscape",
         "security": [
           {
             "ApiKeyAuth": []
@@ -44570,6 +46201,7 @@
           "objects",
           "export"
         ],
+        "x-oauth-scope": "landscape.read",
         "deprecated": true,
         "description": "Use the /landscapes/{landscapeId}/versions/{versionId}/export endpoint with type=object-csv instead",
         "operationId": "modelObjectsExportCsv",
@@ -45005,14 +46637,14 @@
             }
           },
           {
-            "description": "The maximum number of items to return, defaults to 1000",
+            "description": "The maximum number of items to return",
             "in": "query",
             "name": "limit",
             "required": false,
             "schema": {
               "maximum": 10000,
               "minimum": 1,
-              "type": "number"
+              "type": "integer"
             }
           },
           {
@@ -46220,7 +47852,7 @@
           "organizations",
           "technologies"
         ],
-        "x-oauth-scope": "organization",
+        "x-oauth-scope": "landscape.read",
         "operationId": "organizationTechnologiesList",
         "parameters": [
           {
@@ -47385,7 +49017,7 @@
           "organizations",
           "users"
         ],
-        "x-oauth-scope": "organization",
+        "x-oauth-scope": "organization.read",
         "operationId": "organizationUsersList",
         "parameters": [
           {
@@ -47800,7 +49432,6 @@
     },
     "/landscapes/{landscapeId}/versions/{versionId}/share-link": {
       "get": {
-        "x-oauth-scope": "landscape",
         "security": [
           {
             "ApiKeyAuth": []
@@ -47817,6 +49448,7 @@
           "public"
         ],
         "x-fern-sdk-group-name": "shareLink",
+        "x-oauth-scope": "landscape.read",
         "operationId": "shareLinkFind",
         "parameters": [
           {
@@ -47949,7 +49581,6 @@
         "x-ice-panel-operation-type": "read"
       },
       "post": {
-        "x-oauth-scope": "landscape",
         "security": [
           {
             "ApiKeyAuth": []
@@ -47966,6 +49597,7 @@
           "public"
         ],
         "x-fern-sdk-group-name": "shareLink",
+        "x-oauth-scope": "landscape.write",
         "operationId": "shareLinkCreate",
         "parameters": [
           {
@@ -48124,7 +49756,6 @@
         "x-ice-panel-operation-type": "write"
       },
       "patch": {
-        "x-oauth-scope": "landscape",
         "security": [
           {
             "ApiKeyAuth": []
@@ -48141,6 +49772,7 @@
           "public"
         ],
         "x-fern-sdk-group-name": "shareLink",
+        "x-oauth-scope": "landscape.write",
         "operationId": "shareLinkUpdate",
         "parameters": [
           {
@@ -48285,7 +49917,6 @@
         "x-ice-panel-operation-type": "write"
       },
       "delete": {
-        "x-oauth-scope": "landscape",
         "security": [
           {
             "ApiKeyAuth": []
@@ -48302,6 +49933,7 @@
           "public"
         ],
         "x-fern-sdk-group-name": "shareLink",
+        "x-oauth-scope": "landscape.write",
         "operationId": "shareLinkDelete",
         "parameters": [
           {
@@ -48422,7 +50054,6 @@
     },
     "/landscapes/{landscapeId}/versions/{versionId}/tag-groups": {
       "get": {
-        "x-oauth-scope": "landscape",
         "security": [
           {
             "ApiKeyAuth": []
@@ -48442,6 +50073,7 @@
           "tags",
           "groups"
         ],
+        "x-oauth-scope": "landscape.read",
         "operationId": "tagGroupsList",
         "parameters": [
           {
@@ -48467,6 +50099,25 @@
             "schema": {
               "$ref": "#/components/schemas/TagGroupFilter"
             }
+          },
+          {
+            "in": "query",
+            "name": "cursor",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "The maximum number of items to return",
+            "in": "query",
+            "name": "limit",
+            "required": false,
+            "schema": {
+              "maximum": 10000,
+              "minimum": 1,
+              "type": "integer"
+            }
           }
         ],
         "responses": {
@@ -48475,6 +50126,9 @@
               "application/json": {
                 "schema": {
                   "properties": {
+                    "nextCursor": {
+                      "type": "string"
+                    },
                     "tagGroups": {
                       "items": {
                         "$ref": "#/components/schemas/TagGroup"
@@ -48563,13 +50217,17 @@
           }
         },
         "summary": "List",
+        "x-fern-pagination": {
+          "cursor": "$request.cursor",
+          "next_cursor": "$response.nextCursor",
+          "results": "$response.tagGroups"
+        },
         "x-fern-request-name": "TagGroupsListRequest",
         "x-fern-sdk-method-name": "list",
         "x-ice-panel-operation-subject": "tag-group",
         "x-ice-panel-operation-type": "read"
       },
       "post": {
-        "x-oauth-scope": "landscape",
         "security": [
           {
             "ApiKeyAuth": []
@@ -48589,6 +50247,7 @@
           "tags",
           "groups"
         ],
+        "x-oauth-scope": "landscape.write",
         "operationId": "tagGroupCreate",
         "parameters": [
           {
@@ -48727,7 +50386,6 @@
     },
     "/landscapes/{landscapeId}/versions/{versionId}/tag-groups/{tagGroupId}": {
       "get": {
-        "x-oauth-scope": "landscape",
         "security": [
           {
             "ApiKeyAuth": []
@@ -48747,6 +50405,7 @@
           "tags",
           "groups"
         ],
+        "x-oauth-scope": "landscape.read",
         "operationId": "tagGroupFind",
         "parameters": [
           {
@@ -48871,7 +50530,6 @@
         "x-ice-panel-operation-type": "read"
       },
       "patch": {
-        "x-oauth-scope": "landscape",
         "security": [
           {
             "ApiKeyAuth": []
@@ -48891,6 +50549,7 @@
           "tags",
           "groups"
         ],
+        "x-oauth-scope": "landscape.write",
         "operationId": "tagGroupUpdate",
         "parameters": [
           {
@@ -49045,7 +50704,6 @@
         "x-ice-panel-operation-type": "write"
       },
       "delete": {
-        "x-oauth-scope": "landscape",
         "security": [
           {
             "ApiKeyAuth": []
@@ -49065,6 +50723,7 @@
           "tags",
           "groups"
         ],
+        "x-oauth-scope": "landscape.write",
         "operationId": "tagGroupDelete",
         "parameters": [
           {
@@ -49201,7 +50860,6 @@
     },
     "/landscapes/{landscapeId}/versions/{versionId}/tags": {
       "get": {
-        "x-oauth-scope": "landscape",
         "security": [
           {
             "ApiKeyAuth": []
@@ -49218,6 +50876,7 @@
           "public"
         ],
         "x-fern-sdk-group-name": "tags",
+        "x-oauth-scope": "landscape.read",
         "operationId": "tagsList",
         "parameters": [
           {
@@ -49254,6 +50913,25 @@
               },
               "type": "array"
             }
+          },
+          {
+            "in": "query",
+            "name": "cursor",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "The maximum number of items to return",
+            "in": "query",
+            "name": "limit",
+            "required": false,
+            "schema": {
+              "maximum": 10000,
+              "minimum": 1,
+              "type": "integer"
+            }
           }
         ],
         "responses": {
@@ -49262,6 +50940,9 @@
               "application/json": {
                 "schema": {
                   "properties": {
+                    "nextCursor": {
+                      "type": "string"
+                    },
                     "tags": {
                       "items": {
                         "$ref": "#/components/schemas/TagExpanded"
@@ -49350,13 +51031,17 @@
           }
         },
         "summary": "List",
+        "x-fern-pagination": {
+          "cursor": "$request.cursor",
+          "next_cursor": "$response.nextCursor",
+          "results": "$response.tags"
+        },
         "x-fern-request-name": "TagsListRequest",
         "x-fern-sdk-method-name": "list",
         "x-ice-panel-operation-subject": "tag",
         "x-ice-panel-operation-type": "read"
       },
       "post": {
-        "x-oauth-scope": "landscape",
         "security": [
           {
             "ApiKeyAuth": []
@@ -49373,6 +51058,7 @@
           "public"
         ],
         "x-fern-sdk-group-name": "tags",
+        "x-oauth-scope": "landscape.write",
         "operationId": "tagCreate",
         "parameters": [
           {
@@ -49511,7 +51197,6 @@
     },
     "/landscapes/{landscapeId}/versions/{versionId}/tags/{tagId}": {
       "get": {
-        "x-oauth-scope": "landscape",
         "security": [
           {
             "ApiKeyAuth": []
@@ -49528,6 +51213,7 @@
           "public"
         ],
         "x-fern-sdk-group-name": "tags",
+        "x-oauth-scope": "landscape.read",
         "operationId": "tagFind",
         "parameters": [
           {
@@ -49663,7 +51349,6 @@
         "x-ice-panel-operation-type": "read"
       },
       "patch": {
-        "x-oauth-scope": "landscape",
         "security": [
           {
             "ApiKeyAuth": []
@@ -49680,6 +51365,7 @@
           "public"
         ],
         "x-fern-sdk-group-name": "tags",
+        "x-oauth-scope": "landscape.write",
         "operationId": "tagUpdate",
         "parameters": [
           {
@@ -49834,7 +51520,6 @@
         "x-ice-panel-operation-type": "write"
       },
       "delete": {
-        "x-oauth-scope": "landscape",
         "security": [
           {
             "ApiKeyAuth": []
@@ -49851,6 +51536,7 @@
           "public"
         ],
         "x-fern-sdk-group-name": "tags",
+        "x-oauth-scope": "landscape.write",
         "operationId": "tagDelete",
         "parameters": [
           {
@@ -50003,7 +51689,7 @@
           "public"
         ],
         "x-fern-sdk-group-name": "teams",
-        "x-oauth-scope": "organization",
+        "x-oauth-scope": "organization.read",
         "operationId": "teamsList",
         "parameters": [
           {
@@ -50288,7 +51974,7 @@
           "public"
         ],
         "x-fern-sdk-group-name": "teams",
-        "x-oauth-scope": "organization",
+        "x-oauth-scope": "organization.read",
         "operationId": "teamFind",
         "parameters": [
           {
@@ -50961,7 +52647,6 @@
     },
     "/landscapes/{landscapeId}/version/reverts": {
       "get": {
-        "x-oauth-scope": "landscape",
         "security": [
           {
             "ApiKeyAuth": []
@@ -50981,6 +52666,7 @@
           "versions",
           "reverts"
         ],
+        "x-oauth-scope": "landscape.read",
         "operationId": "versionRevertsList",
         "parameters": [
           {
@@ -51092,7 +52778,6 @@
         "x-ice-panel-operation-type": "read"
       },
       "post": {
-        "x-oauth-scope": "landscape",
         "security": [
           {
             "ApiKeyAuth": []
@@ -51112,6 +52797,7 @@
           "versions",
           "reverts"
         ],
+        "x-oauth-scope": "landscape.write",
         "operationId": "versionRevertCreate",
         "parameters": [
           {
@@ -51242,7 +52928,6 @@
     },
     "/landscapes/{landscapeId}/version/reverts/{versionRevertId}": {
       "get": {
-        "x-oauth-scope": "landscape",
         "security": [
           {
             "ApiKeyAuth": []
@@ -51262,6 +52947,7 @@
           "versions",
           "reverts"
         ],
+        "x-oauth-scope": "landscape.read",
         "operationId": "versionRevertFind",
         "parameters": [
           {
@@ -51378,7 +53064,6 @@
         "x-ice-panel-operation-type": "read"
       },
       "patch": {
-        "x-oauth-scope": "landscape",
         "security": [
           {
             "ApiKeyAuth": []
@@ -51398,6 +53083,7 @@
           "versions",
           "reverts"
         ],
+        "x-oauth-scope": "landscape.write",
         "operationId": "versionRevertUpdate",
         "parameters": [
           {
@@ -51536,7 +53222,6 @@
     },
     "/landscapes/{landscapeId}/versions": {
       "get": {
-        "x-oauth-scope": "landscape",
         "security": [
           {
             "ApiKeyAuth": []
@@ -51553,6 +53238,7 @@
           "public"
         ],
         "x-fern-sdk-group-name": "versions",
+        "x-oauth-scope": "landscape.read",
         "operationId": "versionsList",
         "parameters": [
           {
@@ -51698,7 +53384,6 @@
         "x-ice-panel-operation-type": "read"
       },
       "post": {
-        "x-oauth-scope": "landscape",
         "security": [
           {
             "ApiKeyAuth": []
@@ -51715,6 +53400,7 @@
           "public"
         ],
         "x-fern-sdk-group-name": "versions",
+        "x-oauth-scope": "landscape.write",
         "operationId": "versionCreate",
         "parameters": [
           {
@@ -51855,7 +53541,6 @@
     },
     "/landscapes/{landscapeId}/versions/{versionId}": {
       "get": {
-        "x-oauth-scope": "landscape",
         "security": [
           {
             "ApiKeyAuth": []
@@ -51872,6 +53557,7 @@
           "public"
         ],
         "x-fern-sdk-group-name": "versions",
+        "x-oauth-scope": "landscape.read",
         "operationId": "versionFind",
         "parameters": [
           {
@@ -51988,7 +53674,6 @@
         "x-ice-panel-operation-type": "read"
       },
       "patch": {
-        "x-oauth-scope": "landscape",
         "security": [
           {
             "ApiKeyAuth": []
@@ -52005,6 +53690,7 @@
           "public"
         ],
         "x-fern-sdk-group-name": "versions",
+        "x-oauth-scope": "landscape.write",
         "operationId": "versionUpdate",
         "parameters": [
           {
@@ -52141,7 +53827,6 @@
         "x-ice-panel-operation-type": "write"
       },
       "delete": {
-        "x-oauth-scope": "landscape",
         "security": [
           {
             "ApiKeyAuth": []
@@ -52158,6 +53843,7 @@
           "public"
         ],
         "x-fern-sdk-group-name": "versions",
+        "x-oauth-scope": "landscape.write",
         "operationId": "versionDelete",
         "parameters": [
           {
@@ -52273,6 +53959,182 @@
         "x-ice-panel-operation-subject": "version",
         "x-ice-panel-operation-type": "write"
       }
+    },
+    "/organizations/{organizationId}/webhook-subscriptions/{webhookSubscriptionId}/events": {
+      "get": {
+        "security": [
+          {
+            "ApiKeyAuth": []
+          },
+          {
+            "BearerAuth": []
+          }
+        ],
+        "tags": [
+          "Webhook Events"
+        ],
+        "x-eov-operation-handler": "webhookEvents",
+        "x-fern-audiences": [
+          "public"
+        ],
+        "x-fern-sdk-group-name": [
+          "organizations",
+          "webhookEvents"
+        ],
+        "description": "List the webhook events created for a webhook subscription and their delivery status, newest first. Events are kept for 30 days.",
+        "operationId": "webhookEventsList",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "organizationId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "webhookSubscriptionId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "filter",
+            "required": false,
+            "schema": {
+              "$ref": "#/components/schemas/WebhookEventFilter"
+            }
+          },
+          {
+            "in": "query",
+            "name": "cursor",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "The maximum number of items to return",
+            "in": "query",
+            "name": "limit",
+            "required": false,
+            "schema": {
+              "maximum": 10000,
+              "minimum": 1,
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "nextCursor": {
+                      "type": "string"
+                    },
+                    "webhookEvents": {
+                      "items": {
+                        "$ref": "#/components/schemas/WebhookEvent"
+                      },
+                      "type": "array"
+                    }
+                  },
+                  "required": [
+                    "webhookEvents"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Bad Request"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Forbidden"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Unprocessable Entity"
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Resource Exhausted"
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Internal Server"
+          }
+        },
+        "summary": "List",
+        "x-fern-pagination": {
+          "cursor": "$request.cursor",
+          "next_cursor": "$response.nextCursor",
+          "results": "$response.webhookEvents"
+        },
+        "x-fern-request-name": "WebhookEventsListRequest",
+        "x-fern-sdk-method-name": "list",
+        "x-ice-panel-operation-subject": "webhook-event",
+        "x-ice-panel-operation-type": "read"
+      }
     }
   },
   "servers": [
@@ -52302,6 +54164,7 @@
                     "versionId": "O1XSZ7r7xWMXfhd7FHAV"
                   },
                   "collection": "diagram",
+                  "eventId": "b7f3c2a1-5d4e-4f6a-9c8b-1e2d3f4a5b6c:cK0eZN6MLSw8XDg7uPnY",
                   "operation": "created",
                   "organizationId": "ZGDaIrw2DrVnYnxMDES3",
                   "resourceId": "ktLn0NRHkzKp2GTPzXl5",
@@ -52354,6 +54217,10 @@
                     ],
                     "type": "string"
                   },
+                  "eventId": {
+                    "description": "Unique identifier of the event, also sent in the X-IcePanel-Idempotency-Key header. A retried delivery of the same event keeps the same value, so it can be used to ignore duplicates.",
+                    "type": "string"
+                  },
                   "operation": {
                     "enum": [
                       "created",
@@ -52377,6 +54244,7 @@
                 },
                 "required": [
                   "collection",
+                  "eventId",
                   "operation",
                   "organizationId",
                   "resourceId",
@@ -52422,6 +54290,7 @@
                     "versionId": "O1XSZ7r7xWMXfhd7FHAV"
                   },
                   "collection": "diagram-group",
+                  "eventId": "b7f3c2a1-5d4e-4f6a-9c8b-1e2d3f4a5b6c:cK0eZN6MLSw8XDg7uPnY",
                   "operation": "created",
                   "organizationId": "ZGDaIrw2DrVnYnxMDES3",
                   "resourceId": "ktLn0NRHkzKp2GTPzXl5",
@@ -52474,6 +54343,10 @@
                     ],
                     "type": "string"
                   },
+                  "eventId": {
+                    "description": "Unique identifier of the event, also sent in the X-IcePanel-Idempotency-Key header. A retried delivery of the same event keeps the same value, so it can be used to ignore duplicates.",
+                    "type": "string"
+                  },
                   "operation": {
                     "enum": [
                       "created",
@@ -52497,6 +54370,7 @@
                 },
                 "required": [
                   "collection",
+                  "eventId",
                   "operation",
                   "organizationId",
                   "resourceId",
@@ -52542,6 +54416,7 @@
                     "versionId": "O1XSZ7r7xWMXfhd7FHAV"
                   },
                   "collection": "flow",
+                  "eventId": "b7f3c2a1-5d4e-4f6a-9c8b-1e2d3f4a5b6c:cK0eZN6MLSw8XDg7uPnY",
                   "operation": "created",
                   "organizationId": "ZGDaIrw2DrVnYnxMDES3",
                   "resourceId": "ktLn0NRHkzKp2GTPzXl5",
@@ -52594,6 +54469,10 @@
                     ],
                     "type": "string"
                   },
+                  "eventId": {
+                    "description": "Unique identifier of the event, also sent in the X-IcePanel-Idempotency-Key header. A retried delivery of the same event keeps the same value, so it can be used to ignore duplicates.",
+                    "type": "string"
+                  },
                   "operation": {
                     "enum": [
                       "created",
@@ -52617,6 +54496,7 @@
                 },
                 "required": [
                   "collection",
+                  "eventId",
                   "operation",
                   "organizationId",
                   "resourceId",
@@ -52662,6 +54542,7 @@
                     "versionId": "O1XSZ7r7xWMXfhd7FHAV"
                   },
                   "collection": "model-connection",
+                  "eventId": "b7f3c2a1-5d4e-4f6a-9c8b-1e2d3f4a5b6c:cK0eZN6MLSw8XDg7uPnY",
                   "operation": "created",
                   "organizationId": "ZGDaIrw2DrVnYnxMDES3",
                   "resourceId": "ktLn0NRHkzKp2GTPzXl5",
@@ -52714,6 +54595,10 @@
                     ],
                     "type": "string"
                   },
+                  "eventId": {
+                    "description": "Unique identifier of the event, also sent in the X-IcePanel-Idempotency-Key header. A retried delivery of the same event keeps the same value, so it can be used to ignore duplicates.",
+                    "type": "string"
+                  },
                   "operation": {
                     "enum": [
                       "created",
@@ -52737,6 +54622,7 @@
                 },
                 "required": [
                   "collection",
+                  "eventId",
                   "operation",
                   "organizationId",
                   "resourceId",
@@ -52782,6 +54668,7 @@
                     "versionId": "O1XSZ7r7xWMXfhd7FHAV"
                   },
                   "collection": "model-object",
+                  "eventId": "b7f3c2a1-5d4e-4f6a-9c8b-1e2d3f4a5b6c:cK0eZN6MLSw8XDg7uPnY",
                   "operation": "created",
                   "organizationId": "ZGDaIrw2DrVnYnxMDES3",
                   "resourceId": "ktLn0NRHkzKp2GTPzXl5",
@@ -52834,6 +54721,10 @@
                     ],
                     "type": "string"
                   },
+                  "eventId": {
+                    "description": "Unique identifier of the event, also sent in the X-IcePanel-Idempotency-Key header. A retried delivery of the same event keeps the same value, so it can be used to ignore duplicates.",
+                    "type": "string"
+                  },
                   "operation": {
                     "enum": [
                       "created",
@@ -52857,6 +54748,7 @@
                 },
                 "required": [
                   "collection",
+                  "eventId",
                   "operation",
                   "organizationId",
                   "resourceId",
@@ -52902,6 +54794,7 @@
                     "versionId": "O1XSZ7r7xWMXfhd7FHAV"
                   },
                   "collection": "tag",
+                  "eventId": "b7f3c2a1-5d4e-4f6a-9c8b-1e2d3f4a5b6c:cK0eZN6MLSw8XDg7uPnY",
                   "operation": "created",
                   "organizationId": "ZGDaIrw2DrVnYnxMDES3",
                   "resourceId": "ktLn0NRHkzKp2GTPzXl5",
@@ -52954,6 +54847,10 @@
                     ],
                     "type": "string"
                   },
+                  "eventId": {
+                    "description": "Unique identifier of the event, also sent in the X-IcePanel-Idempotency-Key header. A retried delivery of the same event keeps the same value, so it can be used to ignore duplicates.",
+                    "type": "string"
+                  },
                   "operation": {
                     "enum": [
                       "created",
@@ -52977,6 +54874,7 @@
                 },
                 "required": [
                   "collection",
+                  "eventId",
                   "operation",
                   "organizationId",
                   "resourceId",
@@ -53022,6 +54920,7 @@
                     "versionId": "O1XSZ7r7xWMXfhd7FHAV"
                   },
                   "collection": "tag-group",
+                  "eventId": "b7f3c2a1-5d4e-4f6a-9c8b-1e2d3f4a5b6c:cK0eZN6MLSw8XDg7uPnY",
                   "operation": "created",
                   "organizationId": "ZGDaIrw2DrVnYnxMDES3",
                   "resourceId": "ktLn0NRHkzKp2GTPzXl5",
@@ -53074,6 +54973,10 @@
                     ],
                     "type": "string"
                   },
+                  "eventId": {
+                    "description": "Unique identifier of the event, also sent in the X-IcePanel-Idempotency-Key header. A retried delivery of the same event keeps the same value, so it can be used to ignore duplicates.",
+                    "type": "string"
+                  },
                   "operation": {
                     "enum": [
                       "created",
@@ -53097,6 +55000,7 @@
                 },
                 "required": [
                   "collection",
+                  "eventId",
                   "operation",
                   "organizationId",
                   "resourceId",
