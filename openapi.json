@@ -59,6 +59,7 @@
           "flow-delete",
           "flow-update",
           "flow-view",
+          "landscape-code-import",
           "landscape-copy",
           "landscape-create",
           "landscape-delete",
@@ -144,6 +145,7 @@
           "flow-delete",
           "flow-update",
           "flow-view",
+          "landscape-code-import",
           "landscape-copy",
           "landscape-create",
           "landscape-delete",
@@ -3038,6 +3040,63 @@
         ],
         "type": "object"
       },
+      "ActionLandscapeCodeImportProps": {
+        "properties": {
+          "diagramCount": {
+            "type": "number"
+          },
+          "fileName": {
+            "type": "string"
+          },
+          "format": {
+            "$ref": "#/components/schemas/CodeFormat"
+          },
+          "modelConnectionCount": {
+            "type": "number"
+          },
+          "modelObjectCount": {
+            "type": "number"
+          },
+          "versionId": {
+            "format": "id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "diagramCount",
+          "format",
+          "modelConnectionCount",
+          "modelObjectCount",
+          "versionId"
+        ],
+        "type": "object"
+      },
+      "ActionLandscapeCodeImport": {
+        "properties": {
+          "context": {
+            "$ref": "#/components/schemas/ActionLandscapeImportContext"
+          },
+          "id": {
+            "type": "string"
+          },
+          "props": {
+            "$ref": "#/components/schemas/ActionLandscapeCodeImportProps"
+          },
+          "type": {
+            "enum": [
+              "landscape-code-import"
+            ],
+            "type": "string"
+          }
+        },
+        "required": [
+          "context",
+          "props",
+          "id",
+          "type"
+        ],
+        "type": "object"
+      },
       "ActionLandscape": {
         "oneOf": [
           {
@@ -3063,6 +3122,9 @@
           },
           {
             "$ref": "#/components/schemas/ActionLandscapeImageImport"
+          },
+          {
+            "$ref": "#/components/schemas/ActionLandscapeCodeImport"
           }
         ]
       },
@@ -8315,16 +8377,20 @@
       },
       "CommentBodyType": {
         "enum": [
+          "comment",
           "idea",
           "inaccurate",
+          "new-comment",
           "new-idea",
           "new-inaccurate",
           "new-question",
-          "question"
+          "new-todo",
+          "question",
+          "todo"
         ],
         "type": "string"
       },
-      "CommentBodyStatus": {
+      "CommentStatus": {
         "enum": [
           "active",
           "create",
@@ -8332,206 +8398,40 @@
           "open",
           "resolved"
         ],
-        "type": "string"
-      },
-      "CommentBodyNewIdea": {
-        "properties": {
-          "content": {
-            "maxLength": 950000,
-            "type": "string"
+        "type": "string",
+        "x-fern-enum": {
+          "active": {
+            "deprecated": true,
+            "description": "@deprecated Use open. Returned as open and stored as open on write."
           },
-          "showContentPreview": {
-            "type": "boolean"
-          },
-          "status": {
-            "enum": [
-              "create"
-            ],
-            "type": "string"
-          },
-          "type": {
-            "enum": [
-              "new-idea"
-            ],
-            "type": "string"
+          "dismissed": {
+            "deprecated": true,
+            "description": "@deprecated Use resolved. Returned as resolved and stored as resolved on write."
           }
-        },
-        "required": [
-          "type",
-          "status",
-          "content"
-        ],
-        "type": "object"
-      },
-      "CommentBodyNewQuestion": {
-        "properties": {
-          "content": {
-            "maxLength": 950000,
-            "type": "string"
-          },
-          "showContentPreview": {
-            "type": "boolean"
-          },
-          "status": {
-            "enum": [
-              "create"
-            ],
-            "type": "string"
-          },
-          "type": {
-            "enum": [
-              "new-question"
-            ],
-            "type": "string"
-          }
-        },
-        "required": [
-          "type",
-          "status",
-          "content"
-        ],
-        "type": "object"
-      },
-      "CommentBodyNewInaccuracy": {
-        "properties": {
-          "content": {
-            "maxLength": 950000,
-            "type": "string"
-          },
-          "showContentPreview": {
-            "type": "boolean"
-          },
-          "status": {
-            "enum": [
-              "create"
-            ],
-            "type": "string"
-          },
-          "type": {
-            "enum": [
-              "new-inaccurate"
-            ],
-            "type": "string"
-          }
-        },
-        "required": [
-          "type",
-          "status",
-          "content"
-        ],
-        "type": "object"
-      },
-      "CommentBodyQuestion": {
-        "properties": {
-          "content": {
-            "maxLength": 950000,
-            "type": "string"
-          },
-          "showContentPreview": {
-            "type": "boolean"
-          },
-          "status": {
-            "enum": [
-              "open",
-              "resolved"
-            ],
-            "type": "string"
-          },
-          "type": {
-            "enum": [
-              "question"
-            ],
-            "type": "string"
-          }
-        },
-        "required": [
-          "type",
-          "status",
-          "content"
-        ],
-        "type": "object"
-      },
-      "CommentBodyInaccuracy": {
-        "properties": {
-          "content": {
-            "maxLength": 950000,
-            "type": "string"
-          },
-          "showContentPreview": {
-            "type": "boolean"
-          },
-          "status": {
-            "enum": [
-              "open",
-              "resolved"
-            ],
-            "type": "string"
-          },
-          "type": {
-            "enum": [
-              "inaccurate"
-            ],
-            "type": "string"
-          }
-        },
-        "required": [
-          "type",
-          "status",
-          "content"
-        ],
-        "type": "object"
-      },
-      "CommentBodyIdea": {
-        "properties": {
-          "content": {
-            "maxLength": 950000,
-            "type": "string"
-          },
-          "showContentPreview": {
-            "type": "boolean"
-          },
-          "status": {
-            "enum": [
-              "active",
-              "dismissed"
-            ],
-            "type": "string"
-          },
-          "type": {
-            "enum": [
-              "idea"
-            ],
-            "type": "string"
-          }
-        },
-        "required": [
-          "type",
-          "status",
-          "content"
-        ],
-        "type": "object"
+        }
       },
       "CommentBody": {
-        "oneOf": [
-          {
-            "$ref": "#/components/schemas/CommentBodyQuestion"
+        "properties": {
+          "content": {
+            "maxLength": 950000,
+            "type": "string"
           },
-          {
-            "$ref": "#/components/schemas/CommentBodyInaccuracy"
+          "showContentPreview": {
+            "type": "boolean"
           },
-          {
-            "$ref": "#/components/schemas/CommentBodyIdea"
+          "status": {
+            "$ref": "#/components/schemas/CommentStatus"
           },
-          {
-            "$ref": "#/components/schemas/CommentBodyNewQuestion"
-          },
-          {
-            "$ref": "#/components/schemas/CommentBodyNewInaccuracy"
-          },
-          {
-            "$ref": "#/components/schemas/CommentBodyNewIdea"
+          "type": {
+            "$ref": "#/components/schemas/CommentBodyType"
           }
-        ]
+        },
+        "required": [
+          "type",
+          "status",
+          "content"
+        ],
+        "type": "object"
       },
       "CommentReplyPartial": {
         "properties": {
@@ -12773,6 +12673,25 @@
         ],
         "type": "string"
       },
+      "CodeImportErrorCode": {
+        "description": "The `code` of a code import error response",
+        "enum": [
+          "code-import/too-large",
+          "code-import/format-not-recognized",
+          "code-import/conversion-failed",
+          "code-import/landscape-not-empty"
+        ],
+        "type": "string"
+      },
+      "CodeFormat": {
+        "description": "The diagram-as-code language a code import was written in",
+        "enum": [
+          "mermaid",
+          "structurizr",
+          "plantuml"
+        ],
+        "type": "string"
+      },
       "LandscapeImportStatus": {
         "enum": [
           "in-progress",
@@ -12885,7 +12804,25 @@
         ],
         "type": "object"
       },
-      "LandscapeImageImportResult": {
+      "LandscapeCodeImport": {
+        "properties": {
+          "content": {
+            "description": "The diagram code as text: Mermaid, Structurizr DSL or PlantUML, of at most 1 MB",
+            "maxLength": 1048576,
+            "type": "string"
+          },
+          "fileName": {
+            "description": "The name of the uploaded file, left out when the code was pasted",
+            "maxLength": 255,
+            "type": "string"
+          }
+        },
+        "required": [
+          "content"
+        ],
+        "type": "object"
+      },
+      "LandscapeDiagramImportResult": {
         "properties": {
           "created": {
             "properties": {
@@ -15388,7 +15325,8 @@
           },
           "targetResource": {
             "enum": [
-              "Landscape"
+              "Landscape",
+              "Organization"
             ],
             "type": "string"
           },
@@ -18708,13 +18646,44 @@
       },
       "UserGoalName": {
         "enum": [
+          "checklist-add-details",
+          "checklist-connect-mcp",
+          "checklist-create-comment",
+          "checklist-create-connection",
+          "checklist-create-diagram",
+          "checklist-create-object",
+          "checklist-global-search",
+          "checklist-view-diagram",
+          "checklist-zoom-into-object",
           "create-comment",
           "flows",
           "model-objects",
           "open-context-diagram",
           "zoom-into-object"
         ],
-        "type": "string"
+        "type": "string",
+        "x-fern-enum": {
+          "create-comment": {
+            "deprecated": true,
+            "description": "@deprecated Legacy goal that is no longer created, replaced by the checklist- goals."
+          },
+          "flows": {
+            "deprecated": true,
+            "description": "@deprecated Legacy goal that is no longer created, replaced by the checklist- goals."
+          },
+          "model-objects": {
+            "deprecated": true,
+            "description": "@deprecated Legacy goal that is no longer created, replaced by the checklist- goals."
+          },
+          "open-context-diagram": {
+            "deprecated": true,
+            "description": "@deprecated Legacy goal that is no longer created, replaced by the checklist- goals."
+          },
+          "zoom-into-object": {
+            "deprecated": true,
+            "description": "@deprecated Legacy goal that is no longer created, replaced by the checklist- goals."
+          }
+        }
       },
       "UserGoal": {
         "properties": {
@@ -18726,11 +18695,19 @@
             "format": "date-time",
             "type": "string"
           },
+          "hidden": {
+            "description": "Whether the user hid the goal, as they do for every goal of an organization when they hide its onboarding checklist",
+            "type": "boolean"
+          },
           "id": {
             "type": "string"
           },
           "name": {
             "$ref": "#/components/schemas/UserGoalName"
+          },
+          "organizationId": {
+            "description": "Organization the goal belongs to. A goal without one is not specific to an organization, it is general to the user.",
+            "type": "string"
           },
           "progress": {
             "minimum": 0,
@@ -20125,7 +20102,7 @@
           },
           "status": {
             "items": {
-              "$ref": "#/components/schemas/CommentBodyStatus"
+              "$ref": "#/components/schemas/CommentStatus"
             },
             "type": "array"
           },
@@ -28529,6 +28506,12 @@
             "$ref": "#/components/schemas/ActionLandscape"
           },
           {
+            "$ref": "#/components/schemas/ActionLandscapeCodeImport"
+          },
+          {
+            "$ref": "#/components/schemas/ActionLandscapeCodeImportProps"
+          },
+          {
             "$ref": "#/components/schemas/ActionLandscapeCopy"
           },
           {
@@ -29099,6 +29082,12 @@
             "$ref": "#/components/schemas/CatalogTechnologyTypeNullable"
           },
           {
+            "$ref": "#/components/schemas/CodeFormat"
+          },
+          {
+            "$ref": "#/components/schemas/CodeImportErrorCode"
+          },
+          {
             "$ref": "#/components/schemas/CodeRepo"
           },
           {
@@ -29132,27 +29121,6 @@
             "$ref": "#/components/schemas/CommentBody"
           },
           {
-            "$ref": "#/components/schemas/CommentBodyIdea"
-          },
-          {
-            "$ref": "#/components/schemas/CommentBodyInaccuracy"
-          },
-          {
-            "$ref": "#/components/schemas/CommentBodyNewIdea"
-          },
-          {
-            "$ref": "#/components/schemas/CommentBodyNewInaccuracy"
-          },
-          {
-            "$ref": "#/components/schemas/CommentBodyNewQuestion"
-          },
-          {
-            "$ref": "#/components/schemas/CommentBodyQuestion"
-          },
-          {
-            "$ref": "#/components/schemas/CommentBodyStatus"
-          },
-          {
             "$ref": "#/components/schemas/CommentBodyType"
           },
           {
@@ -29175,6 +29143,9 @@
           },
           {
             "$ref": "#/components/schemas/CommentRequired"
+          },
+          {
+            "$ref": "#/components/schemas/CommentStatus"
           },
           {
             "$ref": "#/components/schemas/CommentUpsert"
@@ -29615,6 +29586,12 @@
             "$ref": "#/components/schemas/LandscapeActionType"
           },
           {
+            "$ref": "#/components/schemas/LandscapeCodeImport"
+          },
+          {
+            "$ref": "#/components/schemas/LandscapeDiagramImportResult"
+          },
+          {
             "$ref": "#/components/schemas/LandscapeExport"
           },
           {
@@ -29634,9 +29611,6 @@
           },
           {
             "$ref": "#/components/schemas/LandscapeImageImport"
-          },
-          {
-            "$ref": "#/components/schemas/LandscapeImageImportResult"
           },
           {
             "$ref": "#/components/schemas/LandscapeImport"
@@ -35584,7 +35558,7 @@
             "name": "status",
             "schema": {
               "items": {
-                "type": "string"
+                "$ref": "#/components/schemas/CommentStatus"
               },
               "type": "array"
             }
