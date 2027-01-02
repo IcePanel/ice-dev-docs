@@ -15800,6 +15800,25 @@
         ],
         "type": "object"
       },
+      "ShareLinkPublic": {
+        "properties": {
+          "draft": {
+            "type": "boolean"
+          },
+          "protected": {
+            "type": "boolean"
+          },
+          "shortId": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "draft",
+          "protected",
+          "shortId"
+        ],
+        "type": "object"
+      },
       "ShareLinkOptionsOverlayTab": {
         "enum": [
           "tags",
@@ -30001,6 +30020,9 @@
           },
           {
             "$ref": "#/components/schemas/ShareLinkPartial"
+          },
+          {
+            "$ref": "#/components/schemas/ShareLinkPublic"
           },
           {
             "$ref": "#/components/schemas/ShareLinkRequired"
